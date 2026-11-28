@@ -1,4 +1,4 @@
-# Comparison: Ultimate Free McBoot v1.0.5 vs israpps FreeMcBoot-Installer
+﻿# Comparison: Ultimate Free McBoot v1.0.5 vs israpps FreeMcBoot-Installer
 
 | | **Ultimate Free McBoot** | **israpps FreeMcBoot-Installer** |
 |---|---|---|
@@ -12,7 +12,7 @@
 
 **israpps** ships classic FreeMcBoot installers as **USB packages** (`INSTALL` folder + installer ELF, often in `.7z`), with optional EXFAT variants and a large optional APPS pack.
 
-**Ultimate v1.0.5** ships a **single self-contained `ULTIMATE.ELF`** with the full card payload **embedded**, plus card **duplication / USB backup-restore**, a fixed **Ultimate Free McBoot** menu, and bundled **RiptOPL** instead of stock OPL.
+**Ultimate v1.0.5** ships a **single self-contained `ULTIMATE INSTALLER.ELF`** with the full card payload **embedded**, plus card **duplication / USB backup-restore**, a fixed **Ultimate Free McBoot** menu, and bundled **RiptOPL** instead of stock OPL.
 
 ---
 
@@ -20,7 +20,7 @@
 
 | Topic | Ultimate v1.0.5 | israpps FreeMcBoot-Installer |
 |---|---|---|
-| Distribution | GitHub Release: `ULTIMATE.ELF` (+ `RIPTOPL.ELF`) | GitHub Release `.7z` packs per FMCB version (`FMCB-1966.7z`, etc.) |
+| Distribution | GitHub Release: `ULTIMATE INSTALLER.ELF`  | GitHub Release `.7z` packs per FMCB version (`FMCB-1966.7z`, etc.) |
 | Needs external `INSTALL/` at run time? | **No** — payload is inside the ELF | **Yes** — installer + `INSTALL` tree on USB (typical) |
 | EXFAT USB launch | Not the focus of v1.0.5 docs | Explicit **EXFAT-capable installer variant** |
 | Multi-install | Not advertised as a feature | **Forbidden** in israpps installer (can corrupt MC FS) |
@@ -82,7 +82,7 @@
 | | Ultimate v1.0.5 | israpps |
 |---|---|---|
 | Installer sources | `installer/`, `installer_res/` in this repo | `installer/`, multi-version `installer_res/` packages |
-| Changing bundled apps | Edit payload **and rebuild** `ULTIMATE.ELF` (replacing files next to a finished ELF does nothing) | Edit `INSTALL` package / repack `.7z`; rebuild installer ELF as needed |
+| Changing bundled apps | Edit payload **and rebuild** `ULTIMATE INSTALLER.ELF` (replacing files next to a finished ELF does nothing) | Edit `INSTALL` package / repack `.7z`; rebuild installer ELF as needed |
 | Extra source in tree | Full **RiptOPL** tree under `RiptOPL/` | Focused on installer + packaged FMCB resources |
 
 ---
@@ -109,7 +109,7 @@
 
 | File | SHA-256 |
 |---|---|
-| `ULTIMATE.ELF` | `5ac7d51fe13c415758da42c9b1bb03d4bced41ad2144ee72f775476148aa2838` |
+| `ULTIMATE INSTALLER.ELF` | `5ac7d51fe13c415758da42c9b1bb03d4bced41ad2144ee72f775476148aa2838` |
 | `RIPTOPL.ELF` | `d42c557fc3f376d6ae93ffdb73a47d29e446e0dcc8b5c760766daf60d2781c3c` |
 
 Host-side checks passed; **physical PS2 testing** (especially PAL Slim install → early PAL Fat boot) was still outstanding at release time.
@@ -121,4 +121,4 @@ Host-side checks passed; **physical PS2 testing** (especially PAL Slim install �
 - Ultimate v1.0.5 release: https://github.com/horizonends/Ultimate-FreeMcBoot/releases/tag/v1.0.5  
 - Ultimate changelog: [`CHANGELOG.md`](CHANGELOG.md)  
 - israpps project: https://github.com/israpps/FreeMcBoot-Installer  
-- israpps latest packages: https://github.com/israpps/FreeMcBoot-Installer/releases/tag/latest  
+- israpps latest packages: https://github.com/israpps/FreeMcBoot-Installer/releases/tag/latest

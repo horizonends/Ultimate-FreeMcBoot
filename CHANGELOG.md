@@ -1,47 +1,40 @@
 # Changelog
 
-## v1.0.6 — Controller Tester + comparison notes
+## v1.0.6 — Ultimate Free McBoot Installer
 
-Addon release on top of **v1.0.5**. The Ultimate installer / RiptOPL ELFs are unchanged.
+Changes from **v1.0.5** → **v1.0.6**:
 
-### Changes
+- Renamed the release ELF to **`ULTIMATE INSTALLER.ELF`** (same binary as v1.0.5 `ULTIMATE.ELF`).
+- Project / release title is now **Ultimate Free McBoot Installer** (removed “Duplicator” from the title). Card **duplication**, USB backup/restore, and verification remain available as **features** of the installer.
+- GitHub Release ships **only** `ULTIMATE INSTALLER.ELF`. Source code is available from the repository / release source archive. Standalone `RIPTOPL.ELF` and Controller Tester are **not** attached as release downloads.
 
-- Added **ashorizonends Controller Tester 1.0.0** under `controllertester/`
-  - Dual-port pad test ELF for PS1 / DualShock / DualShock 2 style controllers
-  - Live DualShock outline UI, 0–255 analog readouts, rumble controls
-  - Exit with **SELECT + START** back to the Free McBoot browser
-  - Sources + screenshot in-repo; built ELF in `release/controllertester-1.0.0.elf`
-- Added **`COMPARE-israpps-FreeMcBoot-Installer.md`**
-  - Side-by-side outline of Ultimate v1.0.5 vs [israpps/FreeMcBoot-Installer](https://github.com/israpps/FreeMcBoot-Installer)
-  - Packaging, card payload, installer features, and when to use each
-
-### Verification
+Installer payload, RiptOPL-on-card behaviour, cheat paths, and card size requirements are unchanged from v1.0.5.
 
 | File | SHA-256 |
 |---|---|
-| `release/controllertester-1.0.0.elf` | `1ee5c186187c6b824ce3ff6d8abfdec0885fbe9eba5c9ff7f8ad8d610cb99458` |
-| `release/ULTIMATE.ELF` (unchanged from v1.0.5) | `5ac7d51fe13c415758da42c9b1bb03d4bced41ad2144ee72f775476148aa2838` |
-| `release/RIPTOPL.ELF` (unchanged from v1.0.5) | `d42c557fc3f376d6ae93ffdb73a47d29e446e0dcc8b5c760766daf60d2781c3c` |
+| `release/ULTIMATE INSTALLER.ELF` | `5ac7d51fe13c415758da42c9b1bb03d4bced41ad2144ee72f775476148aa2838` |
 
 ---
 
-## v1.0.5 — Ultimate Free McBoot Installer / Duplicator
+## v1.0.5 — Ultimate Free McBoot Installer
 
 GitHub release continuing from Features **v1.0.4**.  
-Installer build content matches the Ultimate **0.4.6** handover (embedded payload, RiptOPL, dual OSD names).
+Installer build content matches the Ultimate **0.4.6** handover (embedded payload, RiptOPL on the installed card, dual OSD names).
 
 ### Highlights
 
-- **Single self-contained installer:** `release/ULTIMATE.ELF` embeds the full memory-card payload. No external `INSTALL` folder is required at run time.
-- **Bundled RiptOPL** instead of stock OPL / Double OPL (wOPL).
+- **Single self-contained installer:** `ULTIMATE INSTALLER.ELF` embeds the full memory-card payload. No external `INSTALL` folder is required at run time.
+- Installed card uses **RiptOPL** instead of stock OPL / Double OPL (wOPL).
 - **Cross-model boot names:** install always writes both `osdmain.elf` and `osd130.elf` (including on compatible PAL Slim installs) so the card can boot on early PAL Fat consoles.
 - **8 MB card fit:** installed payload needs **7,810 KB**.
 
-### Installer
+### Installer features
 
-- Packaged the installation payload inside `ULTIMATE.ELF`.
-- Display set to NTSC interlaced (**480i / ~60 Hz**).
-- Keeps: memory card format, install, **duplication**, USB **backup / restore**, and read-back verification.
+- Memory card format and install
+- Card **duplication**
+- USB **backup / restore**
+- Read-back verification
+- Display set to NTSC interlaced (**480i / ~60 Hz**)
 
 ### Installed memory card
 
@@ -50,7 +43,7 @@ Installer build content matches the Ultimate **0.4.6** handover (embedded payloa
 - `RIGR.ELF` remains in the payload.
 - Cheat Device ZIP databases losslessly recompressed (cheat text unchanged) to stay within 8 MB.
 
-### Bundled RiptOPL
+### Bundled RiptOPL (on the installed card)
 
 - Based on IncebtIon **v1.2.0-Beta-4639**, commit `80e45ab`, plus local changes.
 - Auto-discovers loose `.ELF` files in USB `APPS/` (configured apps still supported; no subfolder scan).
@@ -62,17 +55,16 @@ Installer build content matches the Ultimate **0.4.6** handover (embedded payloa
 
 | Before (v1.0.4) | After (v1.0.5) |
 |---|---|
-| External `INSTALL` + `ashorizonends_Installer_EXFAT.elf` | Embedded payload in `ULTIMATE.ELF` |
-| Features + Toolkit packages, OPL / wOPL choice | Single Ultimate install + RiptOPL |
-| `MASS/`, old multi-version FMCB trees | `installer/`, `installer_res/`, `release/`, `RiptOPL/` |
+| External `INSTALL` + `ashorizonends_Installer_EXFAT.elf` | Embedded payload in `ULTIMATE INSTALLER.ELF` |
+| Features + Toolkit packages, OPL / wOPL choice | Single Ultimate install + RiptOPL on card |
+| `MASS/`, old multi-version FMCB trees | `installer/`, `installer_res/`, `release/` |
 | Cheat paths → Double OPL (`WOPNPS2LD`) | Cheat paths → `RIPTOPL.ELF` on `mc1:` |
 
 ### Verification (computer-side)
 
 | File | SHA-256 |
 |---|---|
-| `release/ULTIMATE.ELF` | `5ac7d51fe13c415758da42c9b1bb03d4bced41ad2144ee72f775476148aa2838` |
-| `release/RIPTOPL.ELF` | `d42c557fc3f376d6ae93ffdb73a47d29e446e0dcc8b5c760766daf60d2781c3c` |
+| Installer ELF | `5ac7d51fe13c415758da42c9b1bb03d4bced41ad2144ee72f775476148aa2838` |
 
 All **38** embedded payload files and the packed installer ELF passed host verification.
 
@@ -82,7 +74,7 @@ All **38** embedded payload files and the packed installer ELF passed host verif
 
 ### How to change bundled files
 
-Edit the source payload and **rebuild** the installer. Replacing an ELF beside a finished `ULTIMATE.ELF` does **not** change its embedded contents.
+Edit the source payload and **rebuild** the installer. Replacing an ELF beside a finished installer ELF does **not** change its embedded contents.
 
 ---
 

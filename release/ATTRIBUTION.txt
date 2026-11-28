@@ -16,3 +16,4 @@ The supplied applications retain their original ownership/licences. Existing
 licence files in the backup and installer font folder are preserved.
 The current startup bitmap was supplied by the user and is not resized.
 Not affiliated with, endorsed by or warranted by Sony or upstream authors.
+
