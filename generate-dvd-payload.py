@@ -14,6 +14,11 @@ font=(repo/'installer_res/__base/lang/kimberley-bl.ttf').read_bytes()
 while len(blob)%64: blob.append(0)
 rows.append(('DVD_FONT',len(blob),len(font)))
 blob.extend(font)
+for path in sorted((repo/'installer_res/region-extra').iterdir()):
+    data=path.read_bytes()
+    while len(blob)%64: blob.append(0)
+    rows.append(('REGION/'+path.name,len(blob),len(data)))
+    blob.extend(data)
 (repo/'installer/resources/dvd-payload.bin').write_bytes(blob)
 header=['/* Generated read-only resource index. */','struct DVDResource { const char *path; unsigned int offset,size; };','static const struct DVDResource DVDResources[] = {']
 header.extend('    {%s,%du,%du},'%(json.dumps(p),o,s) for p,o,s in rows)

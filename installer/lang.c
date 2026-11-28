@@ -137,4 +137,7 @@ static const char *DefaultLanguageLabelStringTable[SYS_UI_LBL_COUNT] = {
     "Duplicating and verifying...",
     "Backing up and verifying...",
     "Restoring and verifying...",
+    "ALL PAL",
+    "ALL NTSC AMERICA",
+    "ALL NTSC JAPAN",
 };

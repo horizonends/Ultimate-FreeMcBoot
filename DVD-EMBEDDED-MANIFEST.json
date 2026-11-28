@@ -1,6 +1,6 @@
 {
-  "blob_bytes": 7936276,
-  "blob_sha256": "3250c325073aee7405bb7739c86c70bdc1bb3e4374817fbef39e26851bf68f6e",
+  "blob_bytes": 7980496,
+  "blob_sha256": "577a0598e4da6ca4fb9165dede7f23dbd2a78e2bace23c95bab643e5b09dfb3b",
   "resources": [
     {
       "path": "INSTALL/APPS/APPS.icn",
@@ -196,6 +196,31 @@
       "path": "DVD_FONT",
       "offset": 7862336,
       "size": 73940
+    },
+    {
+      "path": "REGION/ATAD.IRX",
+      "offset": 7936320,
+      "size": 12633
+    },
+    {
+      "path": "REGION/DEV9.IRX",
+      "offset": 7948992,
+      "size": 13193
+    },
+    {
+      "path": "REGION/HDDLOAD.IRX",
+      "offset": 7962240,
+      "size": 4129
+    },
+    {
+      "path": "REGION/OSD110.XLF",
+      "offset": 7966400,
+      "size": 6992
+    },
+    {
+      "path": "REGION/OSDSYS.XLF",
+      "offset": 7973440,
+      "size": 7056
     }
   ]
 }

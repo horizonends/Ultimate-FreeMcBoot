@@ -52,10 +52,26 @@ static int DVDSourceGetStat(const char *path,iox_stat_t *stat) {
 static unsigned char *BoundLoader;
 static unsigned int BoundLoaderSize;
 static unsigned char BoundDVD[128] __attribute__((aligned(64)));
+static unsigned char *BoundJapan[2];
+static unsigned int BoundJapanSize[2];
+static int InstallRegion = 1;
 static int BoundPort = -1;
 static int BoundSlot = -1;
 extern int InstallLockSema;
 static const char *LoaderPath = "BEEXEC-SYSTEM/osdmain.elf";
+static const char *ExecFolder(void) { return InstallRegion == 2 ? "BAEXEC-SYSTEM" : InstallRegion == 3 ? "BIEXEC-SYSTEM" : "BEEXEC-SYSTEM"; }
+static const char *DataFolder(void) { return InstallRegion == 2 ? "BADATA-SYSTEM" : InstallRegion == 3 ? "BIDATA-SYSTEM" : "BEDATA-SYSTEM"; }
+void SetBackupInstallRegion(int region) { if (region >= 1 && region <= 3) InstallRegion = region; }
+static const char *TargetPath(const char *source, char *out, unsigned int size)
+{
+    if (!strncmp(source, "BEEXEC-SYSTEM", 13))
+        snprintf(out, size, "%s%s", ExecFolder(), source + 13);
+    else if (!strncmp(source, "BEDATA-SYSTEM", 13))
+        snprintf(out, size, "%s%s", DataFolder(), source + 13);
+    else
+        snprintf(out, size, "%s", source);
+    return out;
+}
 static const char *BackupFailureStage = "Start installation";
 static char BackupFailurePath[128];
 static char BackupFailureDetail[96];
@@ -92,6 +108,8 @@ void ReleaseBackupInstallation(void)
 {
     free(BoundLoader);
     BoundLoader = NULL;
+    free(BoundJapan[0]); free(BoundJapan[1]);
+    BoundJapan[0] = BoundJapan[1] = NULL;
     BoundLoaderSize = 0;
     memset(BoundDVD, 0, sizeof(BoundDVD));
     BoundPort = -1;
@@ -101,8 +119,8 @@ void ReleaseBackupInstallation(void)
 static int TargetSupported(unsigned char port, unsigned char slot)
 {
     struct MCTools_McSpecData spec;
-    if (GetConsoleRegion() != CONSOLE_REGION_EUROPE || GetPs2Type() != PS2_SYSTEM_TYPE_PS2) {
-        BackupError("This installer is for European/PAL retail PS2 consoles only.");
+    if ((GetConsoleRegion() != CONSOLE_REGION_EUROPE && GetConsoleRegion() != CONSOLE_REGION_USA && GetConsoleRegion() != CONSOLE_REGION_JAPAN) || GetPs2Type() != PS2_SYSTEM_TYPE_PS2) {
+        BackupError("This installer requires a retail PAL, North American, or Japanese PS2.");
         return -ENODEV;
     }
     if (IsUnsupportedModel()) {
@@ -132,9 +150,11 @@ const unsigned char *PreparedTransferLoader(int helper, unsigned int *size)
 void ShowBackupInstallationSummary(unsigned char port)
 {
     char message[240];
+    unsigned int extra = InstallRegion == 2 ? 2 : InstallRegion == 3 ? 6 : 1;
+    unsigned int bytes = InstallRegion == 2 ? 157472 : InstallRegion == 3 ? 78736 + 7056 + 6992 + 13193 + 12633 + 4129 : 78736;
     snprintf(message, sizeof(message), "Installation complete.\nDestination: Card %u\nFolders: %u\nFiles: %u\nBytes: %u\nRead-back verification: PASSED\nMagicGate loaders: freshly bound", port+1, (unsigned int)BACKUP_DIR_COUNT,
-             (unsigned int)BACKUP_FILE_COUNT + 1,
-             BACKUP_TOTAL_BYTES + 78736);
+             (unsigned int)BACKUP_FILE_COUNT + extra,
+             BACKUP_TOTAL_BYTES + bytes);
     ShowMessageBox(SYS_UI_LBL_OK, -1, -1, -1, message, SYS_UI_LBL_INFO);
 }
 
@@ -217,6 +237,26 @@ static int PrepareInstallation(unsigned char port, unsigned char slot)
         result = -EEXTMGSIGNERR;
         goto done;
     }
+#ifdef DVD_BUILD
+    if (InstallRegion == 3) {
+        static const char *names[] = {"REGION/OSDSYS.XLF", "REGION/OSD110.XLF"};
+        static const unsigned int expected[] = {7056, 6992};
+        static const char *drivers[] = {"REGION/DEV9.IRX", "REGION/ATAD.IRX", "REGION/HDDLOAD.IRX"};
+        static const unsigned int driverSizes[] = {13193, 12633, 4129};
+        for (i = 0; i < 2; i++) {
+            const unsigned char *data = DVDGetResource(names[i], &BoundJapanSize[i]);
+            if (!data || BoundJapanSize[i] != expected[i]) goto bad_source;
+            BoundJapan[i] = memalign(64, (BoundJapanSize[i] + 63) & ~63u);
+            if (!BoundJapan[i]) { result = -ENOMEM; goto done; }
+            memcpy(BoundJapan[i], data, BoundJapanSize[i]);
+            if (BindBackupTwinKELF(BoundJapan[i], BoundJapanSize[i], BoundLoader) < 0) goto bad_source;
+        }
+        for (i = 0; i < 3; i++) {
+            unsigned int size;
+            if (!DVDGetResource(drivers[i], &size) || size != driverSizes[i]) goto bad_source;
+        }
+    }
+#endif
     BoundPort = port;
     BoundSlot = slot;
     result = 0;
@@ -237,7 +277,7 @@ int PrepareTransferInstallation(unsigned char port, unsigned char slot) { return
 static int CopyAndVerify(unsigned char port, unsigned char slot, const struct BackupFile *entry,
                          const unsigned char *bound, unsigned int *completed, unsigned int totalwork)
 {
-    char path[256];
+    char path[256], target[256];
     unsigned char *chunk, *verify;
     FILE *source = NULL;
     unsigned int offset, amount;
@@ -249,9 +289,10 @@ static int CopyAndVerify(unsigned char port, unsigned char slot, const struct Ba
     if (!chunk || !verify) { result = -ENOMEM; goto done; }
     BackupStage("Open backup payload", entry->path);
     if (SourcePath(path, sizeof(path), entry->path) < 0) { result = -EINVAL; goto done; }
+    TargetPath(entry->path, target, sizeof(target));
     if (!bound && !(source = fopen(path, "rb"))) { result = -EIO; goto done; }
     BackupStage("Create card file", entry->path);
-    result = mcOpen(port, slot, entry->path, O_WRONLY | O_CREAT | O_TRUNC);
+    result = mcOpen(port, slot, target, O_WRONLY | O_CREAT | O_TRUNC);
     if (result < 0) goto done;
     mcSync(0, NULL, &fd);
     if (fd < 0) { result = fd; goto done; }
@@ -283,7 +324,7 @@ static int CopyAndVerify(unsigned char port, unsigned char slot, const struct Ba
     if (synced < 0) { result = synced; goto done; }
     if (source) { rewind(source); }
     BackupStage("Open card file for read-back", entry->path);
-    result = mcOpen(port, slot, entry->path, O_RDONLY);
+    result = mcOpen(port, slot, target, O_RDONLY);
     if (result < 0) goto done;
     mcSync(0, NULL, &readfd);
     if (readfd < 0) { result = readfd; goto done; }
@@ -328,7 +369,7 @@ int PerformBackupInstallation(unsigned char port, unsigned char slot)
     unsigned int i, completed = 0, totalwork = BACKUP_TOTAL_BYTES * 2;
     int result, synced, type = -1, freeclusters = -1, formatted = -1;
     sceMcTblGetDir attrs;
-    const char *earlyPalBootName = "osd130.elf";
+    unsigned int extraClusters = InstallRegion == 2 ? 2 * 77 : InstallRegion == 3 ? 77 + 7 + 7 + 13 + 13 + 5 : 77;
     struct BackupFile alias;
     BackupStage("Check prepared MagicGate loaders", NULL);
     if (!BoundLoader || BoundPort != port || BoundSlot != slot)
@@ -343,7 +384,7 @@ int PerformBackupInstallation(unsigned char port, unsigned char slot)
     mcSync(0, NULL, &synced);
     snprintf(BackupFailureDetail, sizeof(BackupFailureDetail), "Driver: %d. Type: %d. Formatted: %d. Free: %d KB.", synced, type, formatted, freeclusters);
     if (synced < -1 || type != MC_TYPE_PS2 || !formatted || freeclusters < 0) { result = synced < -1 ? synced : -EIO; goto done; }
-    i = BACKUP_REQUIRED_BYTES + ((BoundLoaderSize+1023)&~1023u)+1024;
+    i = BACKUP_REQUIRED_BYTES + (extraClusters + 4) * 1024;
     if ((unsigned int)freeclusters * 1024 < i) {
         DisplayOutOfSpaceMessage((unsigned int)freeclusters * 1024, i);
         result = -ENOSPC; goto done;
@@ -352,7 +393,8 @@ int PerformBackupInstallation(unsigned char port, unsigned char slot)
     for (i = 0; i < BACKUP_DIR_COUNT; i++) {
         if (!strchr(BackupDirectories[i], '/')) {
             BackupStage("Check/remove existing target folder", BackupDirectories[i]);
-            result = RemoveBackupTargetFolder(port, BackupDirectories[i]);
+            char target[64];
+            result = RemoveBackupTargetFolder(port, TargetPath(BackupDirectories[i], target, sizeof(target)));
             if (result < 0) goto done;
         }
     }
@@ -362,14 +404,15 @@ int PerformBackupInstallation(unsigned char port, unsigned char slot)
     mcSync(0, NULL, &synced);
     snprintf(BackupFailureDetail, sizeof(BackupFailureDetail), "Driver: %d. Type: %d. Formatted: %d. Free: %d KB.", synced, type, formatted, freeclusters);
     if (synced < -1 || type != MC_TYPE_PS2 || !formatted || freeclusters < 0) { result = synced < -1 ? synced : -EIO; goto done; }
-    i = BACKUP_REQUIRED_BYTES + ((BoundLoaderSize+1023)&~1023u)+1024;
+    i = BACKUP_REQUIRED_BYTES + (extraClusters + 4) * 1024;
     if ((unsigned int)freeclusters * 1024 < i) {
         DisplayOutOfSpaceMessage((unsigned int)freeclusters * 1024, i);
         result = -ENOSPC; goto done;
     }
     for (i = 0; i < BACKUP_DIR_COUNT; i++) {
         BackupStage("Create target folder", BackupDirectories[i]);
-        result = mcMkDir(port, slot, BackupDirectories[i]);
+        char target[64];
+        result = mcMkDir(port, slot, TargetPath(BackupDirectories[i], target, sizeof(target)));
         if (result < 0) goto done;
         mcSync(0, NULL, &synced);
         if (synced < 0 && synced != -4) { result = synced; goto done; }
@@ -377,12 +420,14 @@ int PerformBackupInstallation(unsigned char port, unsigned char slot)
     memset(&attrs, 0, sizeof(attrs));
     attrs.AttrFile = sceMcFileAttrReadable | sceMcFileAttrWriteable | sceMcFileAttrExecutable |
                      sceMcFileAttrDupProhibit | sceMcFileAttrSubdir | sceMcFile0400;
-    BackupStage("Set Free McBoot folder attributes", "BEEXEC-SYSTEM");
-    result = mcSetFileInfo(port, slot, "BEEXEC-SYSTEM", &attrs, sceMcFileInfoAttr);
+    BackupStage("Set Free McBoot folder attributes", ExecFolder());
+    result = mcSetFileInfo(port, slot, ExecFolder(), &attrs, sceMcFileInfoAttr);
     if (result < 0) goto done;
     mcSync(0, NULL, &synced);
     if (synced < 0) { result = synced; goto done; }
-    totalwork += BoundLoaderSize * 2;
+    if (InstallRegion == 2) totalwork += BoundLoaderSize * 4;
+    else if (InstallRegion == 3) totalwork += (BoundLoaderSize + 7056 + 6992 + 13193 + 12633 + 4129) * 2;
+    else totalwork += BoundLoaderSize * 2;
     InitProgressScreen(SYS_UI_LBL_INSTALLING);
     for (i = 0; i < BACKUP_FILE_COUNT; i++) {
         result = CopyAndVerify(port, slot, &BackupFiles[i],
@@ -392,12 +437,31 @@ int PerformBackupInstallation(unsigned char port, unsigned char slot)
         if (result < 0) goto done;
     }
     {
-        char legacyPath[64];
-        snprintf(legacyPath, sizeof(legacyPath), "BEEXEC-SYSTEM/%s", earlyPalBootName);
-        alias.path = legacyPath; alias.size = BoundLoaderSize; alias.crc = 0;
-        result = CopyAndVerify(port, slot, &alias, BoundLoader, &completed, totalwork);
-        if (result < 0) goto done;
+        static const char *bootNames[3][2] = {{"osd130.elf", NULL}, {"osd120.elf", "osd130.elf"}, {"osd130.elf", NULL}};
+        unsigned int j;
+        for (j = 0; j < 2 && bootNames[InstallRegion-1][j]; j++) {
+            char bootPath[64];
+            snprintf(bootPath, sizeof(bootPath), "%s/%s", ExecFolder(), bootNames[InstallRegion-1][j]);
+            alias.path = bootPath; alias.size = BoundLoaderSize; alias.crc = 0;
+            result = CopyAndVerify(port, slot, &alias, BoundLoader, &completed, totalwork);
+            if (result < 0) goto done;
+        }
     }
+#ifdef DVD_BUILD
+    if (InstallRegion == 3) {
+        static const char *dest[] = {"BIEXEC-SYSTEM/osdsys.elf", "BIEXEC-SYSTEM/osd110.elf", "BIEXEC-SYSTEM/dev9.irx", "BIEXEC-SYSTEM/atad.irx", "BIEXEC-SYSTEM/hddload.irx"};
+        static const char *src[] = {NULL, NULL, "REGION/DEV9.IRX", "REGION/ATAD.IRX", "REGION/HDDLOAD.IRX"};
+        for (i = 0; i < 5; i++) {
+            const unsigned char *data;
+            unsigned int size;
+            if (i < 2) { data = BoundJapan[i]; size = BoundJapanSize[i]; }
+            else { data = DVDGetResource(src[i], &size); if (!data) { result = -EIO; goto done; } }
+            alias.path = dest[i]; alias.size = size; alias.crc = 0;
+            result = CopyAndVerify(port, slot, &alias, data, &completed, totalwork);
+            if (result < 0) goto done;
+        }
+    }
+#endif
     DrawFileCopyProgressScreen(1.0f);
     result = 0;
 done:

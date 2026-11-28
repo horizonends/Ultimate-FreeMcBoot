@@ -9,7 +9,9 @@ int PerformBackupInstallation(unsigned char port, unsigned char slot);
 void ReleaseBackupInstallation(void);
 void ReportBackupInstallationError(int result);
 int BackupTargetSupported(unsigned char port, unsigned char slot);
+void SetBackupInstallRegion(int region);
 int BindBackupKELF(void *buffer, unsigned int size, unsigned char port, unsigned char slot);
+int BindBackupTwinKELF(void *buffer, unsigned int size, const void *boundLoader);
 int RemoveBackupTargetFolder(unsigned char port, const char *folder);
 const char *GetRequiredBackupBootName(void);
 #endif

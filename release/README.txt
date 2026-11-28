@@ -1,15 +1,18 @@
-﻿ULTIMATE FREE MC BOOT INSTALLER - v1.0.6
+﻿ULTIMATE FREE MC BOOT INSTALLER - v1.0.7
 
-Launch `ULTIMATE INSTALLER.ELF` in wLaunchELF to install. The installation files are built into the ELF; no INSTALL folder is needed. This is not a bootable ISO.
+Launch "ULTIMATE INSTALLER.ELF" in wLaunchELF to install. The installation files are built into the ELF; no INSTALL folder is needed. This is not a bootable ISO.
 
-Changes from v1.0.5 to v1.0.6:
-- Renamed the release ELF to ULTIMATE INSTALLER.ELF.
-- Title is Ultimate Free McBoot Installer (duplication remains an installer feature).
-- Release download is the installer ELF only; source is in the GitHub repo / source archive.
+Install choices (one region per card):
+- ALL PAL (7,813 KB)
+- ALL NTSC AMERICA (7,890 KB)
+- ALL NTSC JAPAN (7,858 KB)
 
-Installer features include memory card install, card duplication, USB backup/restore, and read-back verification.
+Features also include memory card duplication, USB backup/restore, and read-back verification.
 
-The installed Free McBoot main menu title reads Ultimate Free McBoot. Cheat Device paths use mc1:/APPS/RIPTOPL.ELF. Required card space: 7,810 KB. The installer writes both osdmain.elf and osd130.elf.
+Installed menu title: Ultimate Free McBoot
+Cheat Device paths: mc1:/APPS/RIPTOPL.ELF
+Display: 480i/60 Hz
 
-Installer ELF SHA-256: 5ac7d51fe13c415758da42c9b1bb03d4bced41ad2144ee72f775476148aa2838
-Keep a copy of valuable saves before formatting or replacing a memory card.
+SHA-256: 66e71c123864fd379550c66b2b403c4866a9d47d061e3138898d447f2f5d021f
+
+Physical PS2 testing of the three region installs is still needed. Keep backups of valuable saves before formatting a card.

@@ -40,4 +40,9 @@ static const struct DVDResource DVDResources[] = {
     {"INSTALL/SYS-CONF/icon.sys",7820497u,964u},
     {"INSTALL/SYS-CONF/sysconf.icn",7821461u,40826u},
     {"DVD_FONT",7862336u,73940u},
+    {"REGION/ATAD.IRX",7936320u,12633u},
+    {"REGION/DEV9.IRX",7948992u,13193u},
+    {"REGION/HDDLOAD.IRX",7962240u,4129u},
+    {"REGION/OSD110.XLF",7966400u,6992u},
+    {"REGION/OSDSYS.XLF",7973440u,7056u},
 };

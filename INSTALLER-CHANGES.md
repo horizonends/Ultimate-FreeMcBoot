@@ -1,35 +1,29 @@
-# Ultimate Free McBoot Installer
+﻿# Ultimate Free McBoot Installer
 
-## v1.0.6 (from v1.0.5)
+## v1.0.7
 
-- Release ELF renamed to `ULTIMATE INSTALLER.ELF`.
-- Title is **Ultimate Free McBoot Installer**; duplication is listed as a feature, not in the product title.
-- Public release download is the installer ELF only (plus repo source). Standalone RiptOPL / Controller Tester ELFs are not release assets.
+- Install choices: **ALL PAL**, **ALL NTSC AMERICA**, **ALL NTSC JAPAN** (one region per card)
+- Space checks: 7,813 KB / 7,890 KB / 7,858 KB
+- See `REGION-CHOICES.md`
 
-## Installer (v1.0.5 baseline)
+## Packaging
 
-- Packaged the installation payload inside the installer ELF. No external `INSTALL` folder is required.
-- Display set to NTSC interlaced output (480i, approximately 60 Hz).
-- Features: memory card formatting, installation, **duplication**, USB backup and restore, and read-back verification.
+- Release download: `ULTIMATE INSTALLER.ELF` only (plus repository source)
+- Title: **Ultimate Free McBoot Installer**
+- Features include: format, install, **card duplication**, USB backup/restore, read-back verification
 
-## Installed memory card
+## Installed card (shared apps)
 
-- Free McBoot main-menu title: **Ultimate Free McBoot**.
-- PAL and NTSC Cheat Device first exit/launch paths: `mc1:/APPS/RIPTOPL.ELF` (memory card slot 2).
-- `RIGR.ELF` kept in the payload.
-- Cheat Device ZIP databases losslessly recompressed for an 8 MB card (cheat text unchanged).
+- Menu title: **Ultimate Free McBoot**
+- Cheat Device → `mc1:/APPS/RIPTOPL.ELF`
+- Keeps `RIGR.ELF`, RiptOPL, both Cheat Devices, Controller Tester in the payload
+- Cheat ZIPs losslessly recompressed for 8 MB cards
 
-## RiptOPL on the installed card
+## Notes
 
-- Built from IncebtIon v1.2.0-Beta-4639 (`80e45ab`) with local changes.
-- Auto-discovers loose `.ELF` files in USB `APPS/` (configured apps still supported; no subfolder scan).
-- App launches auto-select **Yes** for IOP restart.
-- Applications Page Start Mode: **Auto**; Remember Last Played Game: **Off**.
-- Intro text: **RiptOPL** only.
+- ROM 2.30+ consoles that cannot natively boot ordinary Free McBoot are rejected
+- Physical PS2 testing of all three region installs still needed
+- Duplication / USB restore still use PAL boot-layout checks
 
-## Size and checks
+Installer ELF SHA-256: `66e71c123864fd379550c66b2b403c4866a9d47d061e3138898d447f2f5d021f`
 
-- Installed payload requires 7,810 KB. Always writes both `osdmain.elf` and `osd130.elf` (including on compatible PAL Slim) for early PAL Fat boot name.
-- Installer ELF SHA-256: `5ac7d51fe13c415758da42c9b1bb03d4bced41ad2144ee72f775476148aa2838`.
-
-To change the bundled RiptOPL used on the card, replace it in the source payload and rebuild the installer. Replacing a file beside a finished installer ELF will not change its embedded payload.

@@ -2,7 +2,7 @@ from pathlib import Path
 import hashlib, json, lzma, struct
 
 root = Path(__file__).resolve().parents[1]
-release = root.parent / 'ULTIMATE FREE MC BOOT INSTALLER-DUPLICATOR-v0.4.6'
+release = root.parent / 'ULTIMATE FREE MC BOOT INSTALLER-DUPLICATOR-v1.0.7'
 payload = root / 'installer_res/custom-payload'
 assert not (release / 'INSTALL').exists(), 'release still contains an external INSTALL folder'
 manifest = json.loads((root / 'BACKUP-MANIFEST.json').read_text())
@@ -22,12 +22,19 @@ for region in ('NTSC', 'PAL'):
     assert b'WOPNPS2LD.ELF' not in ini
 cnf = (payload / 'SYS-CONF/FREEMCB.CNF').read_bytes()
 assert b'Ultimate Free McBoot' in cnf and b'Ultimate FreeMcBoot' not in cnf
+for name in ('OSDSYS.XLF', 'OSD110.XLF', 'DEV9.IRX', 'ATAD.IRX', 'HDDLOAD.IRX'):
+    data = (root / 'installer_res/region-extra' / name).read_bytes()
+    embedded = next(item for item in index['resources'] if item['path'] == 'REGION/' + name)
+    assert data == blob[embedded['offset']:embedded['offset'] + embedded['size']], name
+assert 'SYS_UI_LBL_ALL_PAL' in (root / 'installer/menu.c').read_text()
+assert 'SYS_UI_LBL_ALL_NTSC_AMERICA' in (root / 'installer/menu.c').read_text()
+assert 'SYS_UI_LBL_ALL_NTSC_JAPAN' in (root / 'installer/menu.c').read_text()
 settings = (payload / 'APPS/settings_riptopl.cfg').read_text()
 assert 'app_mode=2' in settings and 'remember_last=0' in settings
 
 packed = (release / 'ULTIMATE.ELF').read_bytes()
-unpacked = (root / 'build-v0.4.6/UNC_FMCBInstaller_EXFAT.elf').read_bytes()
-assert b'v0.4.6' in unpacked and unpacked.count(blob) == 1
+unpacked = (root / 'build-v1.0.7/UNC_FMCBInstaller_EXFAT.elf').read_bytes()
+assert b'v1.0.7' in unpacked and unpacked.count(blob) == 1
 def segment(elf):
     assert elf[:7] == b'\x7fELF\x01\x01\x01'
     entry, phoff = struct.unpack_from('<II', elf, 24)

@@ -505,6 +505,15 @@ void MainMenu(void)
                 if (McPort < 0)
                     break;
 
+#ifdef CUSTOM_BACKUP
+                result = ShowMessageBox(SYS_UI_LBL_ALL_PAL, SYS_UI_LBL_ALL_NTSC_AMERICA,
+                                        SYS_UI_LBL_ALL_NTSC_JAPAN, -1,
+                                        "Choose the console region for this memory card.", SYS_UI_LBL_CONFIRM);
+                if (result < 1 || result > 3)
+                    break;
+                SetBackupInstallRegion(result);
+#endif
+
                 if (DisplayPromptMessage(McPort == 0 ? SYS_UI_MSG_INST_CFM_SLOT1 : SYS_UI_MSG_INST_CFM_SLOT2, SYS_UI_LBL_NO, SYS_UI_LBL_YES) <= 1)
                     break;
 

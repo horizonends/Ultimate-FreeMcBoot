@@ -511,6 +511,16 @@ static int SetKbitAndKc(void *buffer, u8 *Kbit, u8 *Kc)
     memcpy(&((u8 *)buffer)[offset + 16], Kc, 16);
 }
 
+int BindBackupTwinKELF(void *buffer, unsigned int size, const void *boundLoader)
+{
+    u8 Kbit[16], Kc[16];
+    if (!buffer || !boundLoader || (size != 7056 && size != 6992))
+        return -EINVAL;
+    GetKbitAndKc((void *)boundLoader, Kbit, Kc);
+    SetKbitAndKc(buffer, Kbit, Kc);
+    return 0;
+}
+
 static int TwinSignKELF(const char *RootFolder, void *buffer, int size, unsigned char port, unsigned char slot)
 {
     int result, i, iFileSize;
@@ -820,7 +830,7 @@ static int DeleteFolder(const char *folder)
 
 int RemoveBackupTargetFolder(unsigned char port, const char *folder)
 {
-    static const char *allowed[] = {"APPS", "BEDATA-SYSTEM", "BEEXEC-SYSTEM", "BOOT", "POPSTARTER", "SYS-CONF"};
+    static const char *allowed[] = {"APPS", "BEDATA-SYSTEM", "BEEXEC-SYSTEM", "BADATA-SYSTEM", "BAEXEC-SYSTEM", "BIDATA-SYSTEM", "BIEXEC-SYSTEM", "BOOT", "POPSTARTER", "SYS-CONF"};
     char path[64], query[40];
     sceMcTblGetDir entry __attribute__((aligned(64)));
     unsigned int i;
