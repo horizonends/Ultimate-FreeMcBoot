@@ -1,13 +1,15 @@
 ﻿# Ultimate Free McBoot Installer / Duplicator
 
-Version **0.4.6** — single self-contained installer ELF with embedded payload.
+Version **v1.0.5** — single self-contained installer ELF with embedded payload.
+
+(Continues the GitHub line from Features v1.0.4; installer build matches the Ultimate 0.4.6 handover.)
 
 ## Release
 
 - `release/ULTIMATE.ELF` — installer / duplicator (SHA-256 `5ac7d51fe13c415758da42c9b1bb03d4bced41ad2144ee72f775476148aa2838`)
 - `release/RIPTOPL.ELF` — bundled RiptOPL (SHA-256 `d42c557fc3f376d6ae93ffdb73a47d29e446e0dcc8b5c760766daf60d2781c3c`)
 
-See `INSTALLER-CHANGES.md` for the full change list.
+See **`CHANGELOG.md`** for the change-notes outline, and `INSTALLER-CHANGES.md` for the detailed list.
 
 ## Source
 

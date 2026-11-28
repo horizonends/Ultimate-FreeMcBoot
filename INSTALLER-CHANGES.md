@@ -1,4 +1,6 @@
-# Ultimate Free McBoot Installer / Duplicator v0.4.6
+# Ultimate Free McBoot Installer / Duplicator v1.0.5
+
+GitHub release after Features **v1.0.4**. Installer/payload content matches the Ultimate **0.4.6** build.
 
 ## Installer
 

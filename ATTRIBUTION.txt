@@ -1,6 +1,6 @@
-Personal custom installer derived from:
+﻿Personal custom installer derived from:
 This self-contained ELF release does not include a DVD exploit or an ISO.
-https://github.com/horizonends/Ultimate-FreeMcBoot (v1.0.4)
+https://github.com/horizonends/Ultimate-FreeMcBoot (v1.0.5)
 https://github.com/israpps/FreeMcBoot-Installer
 Original Free McBoot / Free HdBoot installer lineage: sp193 / Ysai.
 Free McBoot original authors: jimmikaelkael and Neme; original logo credit 2008.

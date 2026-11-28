@@ -1,8 +1,8 @@
-ULTIMATE FREE MC BOOT INSTALLER / DUPLICATOR - v0.4.6
+﻿ULTIMATE FREE MC BOOT INSTALLER / DUPLICATOR - v1.0.5
 
 Launch ULTIMATE.ELF in wLaunchELF to install. The installation files are built into the ELF; no INSTALL folder is needed. This is not a bootable ISO.
 
-Changes from v0.4.5:
+Changes in v1.0.5 (from Features v1.0.4 / Ultimate 0.4.6 handover):
 - Both Cheat Device first launch options now point to mc1:/APPS/RIPTOPL.ELF (memory card slot 2, APPS folder).
 - The installed Free McBoot main menu title now reads Ultimate Free McBoot.
 - Bundled RiptOPL is a custom build from the official Open-PS2-Loader GitHub IncebtIon v1.2.0-Beta-4639 source (commit 80e45ab): loose USB APPS/*.ELF auto scan and automatic IOP restart on app launch. Its intro screen says only RiptOPL.
@@ -16,3 +16,4 @@ Keep a copy of valuable saves before formatting or replacing a memory card.
 
 RiptOPL source: https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling
 RiptOPL ELF SHA-256: d42c557fc3f376d6ae93ffdb73a47d29e446e0dcc8b5c760766daf60d2781c3c
+
