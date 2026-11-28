@@ -1,0 +1,165 @@
+warning: in the working copy of '.github/scripts/test_app_launch_args.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'include/appsupport.h', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'include/bdmsupport.h', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/appsupport.c', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/bdmsupport.c', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/gui.c', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/opl.c', CRLF will be replaced by LF the next time Git touches it
+HEAD is now at 15f1c14 PS2: change build flow to get an actual IRX file (#4)
+/src
+HEAD is now at b23b743 Merge pull request #31 from vlatko019/translation/add-serbian
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+/src
+33 languages / 1077 strings; upstream translations present: True
+Albanian          overlay=729 translated=920 English fallback=157 recent fallback= 2/60
+Arabic            overlay=762 translated=928 English fallback=149 recent fallback= 2/60
+Bulgarian         overlay=709 translated=925 English fallback=152 recent fallback= 2/60
+Cebuano           overlay=735 translated=843 English fallback=234 recent fallback= 4/60
+Croatian          overlay=727 translated=919 English fallback=158 recent fallback= 2/60
+Czech             overlay=705 translated=915 English fallback=162 recent fallback= 2/60
+Danish            overlay=722 translated=916 English fallback=161 recent fallback= 2/60
+Dutch             overlay=772 translated=909 English fallback=168 recent fallback= 2/60
+Filipino          overlay=745 translated=841 English fallback=236 recent fallback= 4/60
+French            overlay=711 translated=919 English fallback=158 recent fallback= 1/60
+Galician          overlay=634 translated=927 English fallback=150 recent fallback= 2/60
+German            overlay=715 translated=906 English fallback=171 recent fallback= 2/60
+Greek             overlay=718 translated=923 English fallback=154 recent fallback= 2/60
+Hungarian         overlay=716 translated=922 English fallback=155 recent fallback= 2/60
+Indonesian        overlay=731 translated=899 English fallback=178 recent fallback= 3/60
+Italian           overlay=710 translated=918 English fallback=159 recent fallback= 2/60
+Japanese          overlay=706 translated=930 English fallback=147 recent fallback= 1/60
+Korean            overlay=706 translated=930 English fallback=147 recent fallback= 1/60
+Laotian           overlay=778 translated=910 English fallback=167 recent fallback= 3/60
+Persian           overlay=940 translated=928 English fallback=149 recent fallback= 3/60
+Polish            overlay=713 translated=925 English fallback=152 recent fallback= 2/60
+Portuguese        overlay=709 translated=919 English fallback=158 recent fallback= 2/60
+Portuguese_BR     overlay=715 translated=926 English fallback=151 recent fallback= 2/60
+Romana            overlay=763 translated=923 English fallback=154 recent fallback= 2/60
+Russian           overlay=706 translated=930 English fallback=147 recent fallback= 2/60
+Ryukyuan          overlay=382 translated=606 English fallback=471 recent fallback= 1/60
+SChinese          overlay=707 translated=930 English fallback=147 recent fallback= 0/60
+Serbian           overlay=622 translated=914 English fallback=163 recent fallback= 2/60
+Spanish           overlay=711 translated=930 English fallback=147 recent fallback= 2/60
+Swedish           overlay=727 translated=914 English fallback=163 recent fallback= 2/60
+TChinese          overlay=716 translated=930 English fallback=147 recent fallback= 0/60
+Turkish           overlay=711 translated=925 English fallback=152 recent fallback= 3/60
+Vietnamese        overlay=753 translated=922 English fallback=155 recent fallback= 3/60
+Upstream strings whose printf tokens differ from English. RiptOPL shows English
+instead of any that would read other arguments (lngFormatFits in src/lang.c):
+WARNING: Cebuano/ERR_VMC_CONTINUE (upstream): printf tokens ['% s', '% d'] differ from English ['%s', '%d']
+WARNING: Cebuano/AUTO_START_IN_N_SECS (upstream): printf tokens ['% i'] differ from English ['%i']
+WARNING: Cebuano/ERR_VMC_FRAGMENTED_CONTINUE (upstream): printf tokens ['% s', '% d'] differ from English ['%s', '%d']
+WARNING: French/AUTO_START_IN_N_SECS (upstream): printf tokens ['%s'] differ from English ['%i']
+WARNING: Japanese/ERR_VMC_FRAGMENTED_CONTINUE (upstream): printf tokens [] differ from English ['%s', '%d']
+WARNING: Persian/ERR_VMC_CONTINUE (upstream): printf tokens ['%s', '%s'] differ from English ['%s', '%d']
+WARNING: Persian/ERR_VMC_FRAGMENTED_CONTINUE (upstream): printf tokens ['%d', '%s'] differ from English ['%s', '%d']
+WARNING: Persian/GAME_SETTINGS_REMOVED (upstream): printf tokens ['%s', '%s'] differ from English ['%s']
+WARNING: Ryukyuan/ERR_VMC_FRAGMENTED_CONTINUE (upstream): printf tokens [] differ from English ['%s', '%d']
+WARNING: TChinese/ERR_VMC_CONTINUE (upstream): printf tokens ['%s', '%d', '%d'] differ from English ['%s', '%d']
+Building Open PS2 Loader v1.2.0-Beta-3-80e45ab-dirty-OFFICIALROLLING...
+-Interface
+make[1]: Entering directory '/src'
+warning: in the working copy of '.github/scripts/test_app_launch_args.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'include/appsupport.h', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'include/bdmsupport.h', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/appsupport.c', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/bdmsupport.c', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/gui.c', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/opl.c', CRLF will be replaced by LF the next time Git touches it
+make[2]: Entering directory '/src/modules/iopcore/cdvdman'
+make[2]: Entering directory '/src/modules/iopcore/cdvdman'
+make[2]: Entering directory '/src/modules/iopcore/cdvdman'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/iopcore/cdvdman'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/iopcore/cdvdman'
+make[2]: Entering directory '/src/modules/iopcore/cdvdman'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/iopcore/cdvdman'
+make[2]: Entering directory '/src/modules/iopcore/cdvdman'
+make[2]: Entering directory '/src/modules/iopcore/cdvdman'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/iopcore/cdvdman'
+make[2]: Entering directory '/src/modules/iopcore/cdvdman'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/iopcore/cdvdman'
+make[2]: Entering directory '/src/modules/iopcore/cdvdman'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/iopcore/cdvdman'
+make[2]: Entering directory '/src/modules/iopcore/cdvdman'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/iopcore/cdvdman'
+make[2]: Entering directory '/src/modules/iopcore/cdvdman'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/iopcore/cdvdman'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/iopcore/cdvdman'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/iopcore/cdvdman'
+make[2]: Entering directory '/src/modules/bdm'
+make[2]: Entering directory '/src/modules/ilink/iLinkman'
+make[2]: Entering directory '/src/modules/ilink/IEEE1394_bd'
+make -C libbdm
+make[3]: Entering directory '/src/modules/bdm/libbdm'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/src/modules/bdm/libbdm'
+mipsel-none-elf-gcc -D_IOP -fno-builtin -G0 -Os -Wall -gdwarf-2 -gz -Isrc -Isrc/include -Ilibbdm/include -I/usr/local/ps2dev/ps2sdk/iop/include -I/usr/local/ps2dev/ps2sdk/common/include -I. -Iinclude/  -msoft-float -mno-explicit-relocs -T/usr/local/ps2dev/ps2sdk/iop/startup/linkfile -Os -o bdm.notiopmod.elf obj/exports.o obj/main.o obj/bdm.o obj/part_driver.o obj/part_driver_mbr.o obj/part_driver_gpt.o obj/imports.o -nostdlib -dc -r  libbdm/libbdm.a -lgcc 
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/ilink/IEEE1394_bd'
+make[2]: Entering directory '/src/modules/mx4sio_bd'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/ilink/iLinkman'
+make[2]: Entering directory '/src/modules/hdd/atad'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/hdd/atad'
+make[2]: Entering directory '/src/modules/hdd/apa'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/mx4sio_bd'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/hdd/apa'
+make[2]: Entering directory '/src/modules/network/udpfs_smap'
+make[2]: Entering directory '/src/modules/network/udpfs_ministack'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/network/udpfs_smap'
+make[2]: Entering directory '/src/modules/network/udpfs_bd'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/network/udpfs_ministack'
+make[2]: Entering directory '/src/modules/network/udpfs_ioman'
+mipsel-none-elf-strip --strip-unneeded --remove-section=.pdr --remove-section=.comment --remove-section=.mdebug.abi32 --remove-section=.gnu.attributes -o bdm.notiopmod.stripped.elf bdm.notiopmod.elf
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/network/udpfs_bd'
+iopfixup --rb --irx1 -o bdm.irx bdm.notiopmod.stripped.elf
+make[2]: Entering directory '/src/modules/network/udpfs_fhi'
+make[2]: Leaving directory '/src/modules/bdm'
+make[2]: Entering directory '/src/modules/network/httpclient'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/network/udpfs_ioman'
+make[2]: Entering directory '/src/modules/mcemu'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/network/httpclient'
+make[2]: Entering directory '/src/modules/mcemu'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/mcemu'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/network/udpfs_fhi'
+make[2]: Entering directory '/src/modules/mcemu'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/mcemu'
+make[2]: Entering directory '/src/modules/mcemu'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/mcemu'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/mcemu'
+make[2]: Entering directory '/src/modules/pademu'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/pademu'
+make[2]: Entering directory '/src/modules/ds34usb/ee'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/ds34usb/ee'
+make[2]: Entering directory '/src/modules/ds34bt/ee'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/src/modules/ds34bt/ee'
+Stripping...
+Compressing...
+make[1]: Leaving directory '/src'

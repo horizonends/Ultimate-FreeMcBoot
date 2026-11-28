@@ -1,0 +1,5 @@
+CNF_version = 3
+LK_auto_E1 = uLE:/RIPTOPL.ELF
+LK_auto_Timer = -1
+Init_Delay = 0
+Menu_Hide_Paths = 1

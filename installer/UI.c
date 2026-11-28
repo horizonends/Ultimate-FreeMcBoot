@@ -16,6 +16,11 @@
 #include "graphics.h"
 #include "font.h"
 #include "UI.h"
+#include "menu.h"
+#include "main_menu_draw.h"
+#ifdef DVD_BUILD
+#include "dvd_payload.h"
+#endif
 
 extern int errno __attribute__((section("data")));
 
@@ -388,20 +393,13 @@ static void InitGraphics(void)
     UIDrawGlobal.interlaced = GS_INTERLACED;
     UIDrawGlobal.ffmd = GS_FFMD_FIELD;
 
-    if (GetConsoleVMode() == 0) { // NTSC
-        UIDrawGlobal.vmode = GS_MODE_NTSC;
-        UIDrawGlobal.width = 640;
-        UIDrawGlobal.height = 448;
-        dx = 0;
-        dy = 0;
-    } else {
-        // PAL
-        UIDrawGlobal.vmode = GS_MODE_PAL;
-        UIDrawGlobal.width = 640;
-        UIDrawGlobal.height = 512;
-        dx = 4;
-        dy = 0;
-    }
+    // Use 480i/60 Hz output on every supported console; keep the UI's 448-line
+    // drawing area within the NTSC field timing.
+    UIDrawGlobal.vmode = GS_MODE_NTSC;
+    UIDrawGlobal.width = 640;
+    UIDrawGlobal.height = 448;
+    dx = 0;
+    dy = 0;
 
     GsResetGraph(GS_INIT_RESET, UIDrawGlobal.interlaced, UIDrawGlobal.vmode, UIDrawGlobal.ffmd);
 
@@ -543,8 +541,12 @@ int InitializeUI(int BufferFont)
     int result;
 
     result = 0;
+#ifdef DVD_BUILD
+    language = LANGUAGE_ENGLISH;
+#else
     if ((language = configGetLanguage()) >= NUM_SUPPORTED_LANGUAGES)
         language = LANGUAGE_ENGLISH;
+#endif
     memset(LangStringWrapTable, 0, sizeof(LangStringWrapTable));
 
     DEBUG_PRINTF("InitializeUI: language is: %u\n", language);
@@ -559,6 +561,19 @@ int InitializeUI(int BufferFont)
 
     InitGraphics();
 
+#ifdef DVD_BUILD
+    result = LoadDefaultLanguageStrings();
+    if (result != 0) return result;
+    {
+        unsigned int fontSize;
+        const unsigned char *font = DVDGetResource("DVD_FONT", &fontSize);
+        if (!font || !(gFontBuffer = memalign(64, fontSize))) return -ENOMEM;
+        memcpy(gFontBuffer, font, fontSize);
+        gFontBufferSize = fontSize;
+        result = FontInitWithBuffer(&UIDrawGlobal, gFontBuffer, fontSize);
+        if (result != 0) { free(gFontBuffer); gFontBuffer = NULL; gFontBufferSize = 0; }
+    }
+#else
     while ((result = LoadLanguageStrings(language)) == -ENODEV) {
         DEBUG_PRINTF("LoadLanguageStrings(%u): %d\n", language, result);
         WaitForDevice();
@@ -573,6 +588,7 @@ int InitializeUI(int BufferFont)
     }
 
     result = BufferFont ? InitFontWithBuffer() : InitFont();
+#endif
 
     if (result == 0) {
         LoadBackground(&UIDrawGlobal, &BackgroundTexture);
@@ -638,7 +654,7 @@ static struct UIMenu MessageBoxMenu = {NULL, NULL, MessageBoxItems, {{BUTTON_TYP
 
 int ShowMessageBox(int Option1Label, int Option2Label, int Option3Label, int Option4Label, const char *message, int title)
 {
-    short int numButtons;
+    short int numButtons, defaultButton=0;
 
     UISetLabel(&MessageBoxMenu, MBOX_SCREEN_ID_TITLE, title);
     UISetString(&MessageBoxMenu, MBOX_SCREEN_ID_MESSAGE, message);
@@ -672,7 +688,18 @@ int ShowMessageBox(int Option1Label, int Option2Label, int Option3Label, int Opt
             MessageBoxMenu.hints[1].label = (numButtons >= 3) ? SYS_UI_LBL_BACK : SYS_UI_LBL_CANCEL;
         }
 
-        switch (UIExecMenu(&MessageBoxMenu, 0, NULL, NULL)) {
+        /* Preserve return values/order, but highlight Yes in every Yes/No prompt. */
+        if(Option1Label==SYS_UI_LBL_YES)defaultButton=MBOX_SCREEN_ID_BTN1;
+        else if(Option2Label==SYS_UI_LBL_YES)defaultButton=MBOX_SCREEN_ID_BTN2;
+        else if(Option3Label==SYS_UI_LBL_YES)defaultButton=MBOX_SCREEN_ID_BTN3;
+        else if(Option4Label==SYS_UI_LBL_YES)defaultButton=MBOX_SCREEN_ID_BTN4;
+        /* A held confirm from the previous screen must not answer this warning. */
+        do {
+            UIDrawMenu(&MessageBoxMenu,0,UI_OFFSET_X,UI_OFFSET_Y,-1);
+            SyncFlipFB(&UIDrawGlobal);
+        } while(ReadCombinedPadStatus_raw()!=0);
+        ReadCombinedPadStatus();
+        switch (UIExecMenu(&MessageBoxMenu, defaultButton, NULL, NULL)) {
             case MBOX_SCREEN_ID_BTN1:
                 return 1;
             case MBOX_SCREEN_ID_BTN2:
@@ -864,6 +891,13 @@ void UIDrawMenu(struct UIMenu *menu, unsigned short int frame, short int StartX,
     struct UIMenuItem *item, *SelectedItem;
     short int x, y, width, height, xRel, yRel, button, i;
     GS_RGBAQ colour;
+
+#ifdef CUSTOM_BACKUP
+    if (IsUltimateMainMenu(menu)) {
+        DrawUltimateMenu(&UIDrawGlobal,&BackgroundTexture,&PadLayoutTexture,menu,selection);
+        return;
+    }
+#endif
 
     DrawBackground(&UIDrawGlobal, &BackgroundTexture);
 

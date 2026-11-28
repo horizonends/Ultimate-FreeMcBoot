@@ -17,6 +17,7 @@
 #include <usbhdfsd-common.h>
 #include <limits.h>
 
+
 #include <sys/stat.h>
 #include <sys/fcntl.h>
 #include <unistd.h>
@@ -32,6 +33,7 @@
 #include "graphics.h"
 #include "UI.h"
 #include "menu.h"
+#include "backup_install.h"
 #include "ReqSpaceCalc.h"
 
 #define IO_BLOCK_SIZE (256 * 512)
@@ -414,6 +416,11 @@ static unsigned short int ROMVersion;
 static char SysExecFolder[] = "BREXEC-SYSTEM"; // Read above.
 static char PSXSysExecFolder[] = "BIEXEC-SYSTEM";
 static char SysExecFile[12]; /* E.g. "osdmain.elf" or "osd110.elf" */
+
+const char *GetRequiredBackupBootName(void)
+{
+    return SysExecFile;
+}
 static char romver[16];
 
 static int InitMCInfo(int port, int slot)
@@ -453,6 +460,13 @@ static int SignKELF(void *buffer, int size, unsigned char port, unsigned char sl
     }
 
     return result;
+}
+
+int BindBackupKELF(void *buffer, unsigned int size, unsigned char port, unsigned char slot)
+{
+    if (!buffer || (size != 78736 && size != 128) || port > 1 || slot != 0)
+        return -EINVAL;
+    return SignKELF(buffer, size, port, slot);
 }
 
 static void GetKbitAndKc(void *buffer, u8 *Kbit, u8 *Kc)
@@ -802,6 +816,37 @@ static int DeleteFolder(const char *folder)
     }
 
     return result;
+}
+
+int RemoveBackupTargetFolder(unsigned char port, const char *folder)
+{
+    static const char *allowed[] = {"APPS", "BEDATA-SYSTEM", "BEEXEC-SYSTEM", "BOOT", "POPSTARTER", "SYS-CONF"};
+    char path[64], query[40];
+    sceMcTblGetDir entry __attribute__((aligned(64)));
+    unsigned int i;
+    int result, count;
+    if (port > 1 || !folder) return -EINVAL;
+    for (i = 0; i < sizeof(allowed)/sizeof(allowed[0]); ++i)
+        if (!strcmp(folder, allowed[i])) break;
+    if (i == sizeof(allowed)/sizeof(allowed[0])) return -EPERM;
+    /* Do not use fileXioGetStat for presence/type on mc:. MCMAN's getstat
+       can return a positive missing-entry status without populating metadata,
+       which the fileXio/iomanX path can present as success. A freshly formatted
+       card was therefore incorrectly rejected as ENOTDIR (-20) at APPS.
+       Native mcGetDir distinguishes zero matches from a real directory. */
+    snprintf(query, sizeof(query), "/%s", folder);
+    memset(&entry, 0, sizeof(entry));
+    result = mcGetDir(port, 0, query, 0, 1, &entry);
+    if (result < 0) return result;
+    result = mcSync(0, NULL, &count);
+    if (result < 0) return result;
+    if (count == 0 || count == sceMcResNoEntry) return 0;
+    if (count < 0) return count;
+    if (count != 1 || !memchr(entry.EntryName, '\0', sizeof(entry.EntryName)) ||
+        strcmp((const char *)entry.EntryName, folder)) return -EIO;
+    if (!(entry.AttrFile & sceMcFileAttrSubdir)) return -ENOTDIR;
+    snprintf(path, sizeof(path), "mc%d:/%s", port, folder);
+    return DeleteFolder(path);
 }
 
 static int DeleteFolderIfEmpty(const char *folder)
@@ -1452,6 +1497,9 @@ static int GetAllBaseFileStats(char MGLetter, const char *RootFolder, struct Fil
 
 int PerformHDDInstallation(unsigned int flags)
 {
+#ifdef CUSTOM_BACKUP
+    return -EPERM;
+#endif
     struct FileCopyTarget *FileCopyList;
     unsigned int NumFiles, NumDirectories, i, file, TotalRequiredSpaceForFiles, CurrNumFiles, CurrNumFolders;
     int result;
@@ -1626,6 +1674,10 @@ int PerformHDDInstallation(unsigned int flags)
 
 int PerformInstallation(unsigned char port, unsigned char slot, unsigned int flags)
 {
+#ifdef CUSTOM_BACKUP
+    if (flags != 0) return -EPERM;
+    return PerformBackupInstallation(port, slot);
+#else
     struct FileCopyTarget *FileCopyList;
     unsigned int NumFiles, NumDirectories, i, file, TotalRequiredSpaceForFiles, TotalRequiredSpace, AvailableSpace;
     int result;
@@ -2022,6 +2074,7 @@ int PerformInstallation(unsigned char port, unsigned char slot, unsigned int fla
     SignalSema(InstallLockSema);
 
     return result;
+#endif /* CUSTOM_BACKUP */
 }
 
 static int SyncMCFileWrite(int fd, int size, void *Buffer)
@@ -2684,6 +2737,9 @@ int SysCreateThread(void *function, void *stack, unsigned int StackSize, void *a
 
 int PerformMemoryCardDump(int port, int slot)
 {
+#ifdef CUSTOM_BACKUP
+    return -EPERM;
+#endif
     struct WorkerThreadMcMaintParams WorkerThreadParam;
     char filename[] = "mc0.bin";
     u32 CurrentCPUTicks, PreviousCPUTicks, PadStatus;
@@ -2779,6 +2835,9 @@ int PerformMemoryCardDump(int port, int slot)
 
 int PerformMemoryCardRestore(int port, int slot)
 {
+#ifdef CUSTOM_BACKUP
+    return -EPERM;
+#endif
     struct WorkerThreadMcMaintParams WorkerThreadParam;
     int result, WorkerThreadState;
     FILE *file;

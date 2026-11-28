@@ -1,38 +1,30 @@
-
-1953/__Package/FMCBInstaller.elf
-1965/__Package/FMCBInstaller.elf
-1966/__Package/FMCBInstaller.elf
+# Build / IDE
 **.o
 **.BAK
-MASS/APPS/APP_LIST.sh
-MASS/APPS/applist.ini
-MASS/APPS/ISR.ETL
 .vscode/*
-
-# Local build / emu (do not publish)
+.claude/
+obj/
 emu/
 pcsx2-usb-test/
-installer_res/READY_TO_USE/
-installer_res/BDMAssault.7z
-installer_res/lang
-installer_res/INSTALL
-*.7z
-*.zip
-installer_res/UltimateFreeMcBoot-*/
-installer_res/usb_mass_APPS/
 
-# Local package dirs / old USB layouts (rebuild from installer_res; zips already ignored)
-UFMCB-Features/
-UFMCB-Toolkit/
-FMCBinst-*/
+# Nested / generated
 installer/*_irx.c
 installer/IOPRP_img.c
 installer/background.c
 installer/buttons.c
+installer_res/READY_TO_USE/
+installer_res/BDMAssault.7z
+*.7z
 
-# VFAT case-collision duplicates (keep cheatdevice.elf only)
-**/CHEATDEVICE.ELF
+# Local package / USB layouts
+UFMCB-Features/
+UFMCB-Toolkit/
+FMCBinst-*/
+build/
+build-v*/
 
-# Cheat Device databases (needed on MC)
-!**/CheatDatabase.zip
-
+# RiptOPL build outputs (source kept; release ELF in release/)
+RiptOPL/obj/
+RiptOPL/**/*.elf
+!release/*.ELF
+!release/*.elf

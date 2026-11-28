@@ -264,7 +264,6 @@ extern unsigned int size_buttons;
 
 extern unsigned char background[];
 extern unsigned int size_background;
-
 int LoadBackground(struct UIDrawGlobal *gsGlobal, GS_IMAGE *Texture)
 {
     return LoadPNGImage(gsGlobal, Texture, NULL, background, size_background);
@@ -440,7 +439,8 @@ void DrawProgressBar(struct UIDrawGlobal *gsGlobal, float percentage, short int 
     ProgressBarFillEndX = x + (len - 10) * percentage;
     /* FIXME: For some unknown reason, the progress bar fill is being offset by -10 pixels. */
     DrawSprite(gsGlobal, x + 5, y + 5 + 10, ProgressBarFillEndX, y - 5 + 10, z, colour);
-    snprintf(CharBuffer, sizeof(CharBuffer) / sizeof(char), "%u%%", (unsigned int)(percentage * 100));
+    /* Round the integer's float round-trip: 53/100 used to print 52. */
+    snprintf(CharBuffer, sizeof(CharBuffer), "%u%%", (unsigned int)(percentage * 100 + 0.5f));
     FontPrintf(gsGlobal, x + len / 2, y, z - 1, 1.0f, GS_WHITE_FONT, CharBuffer);
 }
 

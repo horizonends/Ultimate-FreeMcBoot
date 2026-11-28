@@ -138,6 +138,7 @@ int IopInitStart(unsigned int flags)
     SifExecModuleBuffer(MCMAN_irx, size_MCMAN_irx, 0, NULL, NULL);
     SifExecModuleBuffer(MCSERV_irx, size_MCSERV_irx, 0, NULL, NULL);
 
+#if !defined(DVD_BUILD) || defined(EXFAT)
 #ifdef EXFAT
     SifExecModuleBuffer(bdm_irx, size_bdm_irx, 0, NULL, NULL);
     SifExecModuleBuffer(bdmfs_fatfs_irx, size_bdmfs_fatfs_irx, 0, NULL, NULL);
@@ -150,7 +151,10 @@ int IopInitStart(unsigned int flags)
 #else
     SifExecModuleBuffer(USBHDFSD_irx, size_USBHDFSD_irx, 0, NULL, NULL);
 #endif
+#ifndef DVD_BUILD
     sleep(5);
+#endif
+#endif /* Self-contained build also loads exFAT for optional backup/restore. */
 
     SysCreateThread(SystemInitThread, SysInitThreadStack, SYSTEM_INIT_THREAD_STACK_SIZE, &InitThreadParams, 0x2);
 

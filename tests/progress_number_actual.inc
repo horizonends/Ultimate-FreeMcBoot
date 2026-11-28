@@ -1,0 +1,1 @@
+static unsigned int RenderProgressNumber(float percentage) { char CharBuffer[12]; snprintf(CharBuffer, sizeof(CharBuffer), "%u%%", (unsigned int)(percentage * 100 + 0.5f)); return strtoul(CharBuffer,NULL,10); }

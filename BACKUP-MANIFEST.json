@@ -1,0 +1,248 @@
+{
+  "directories": [
+    "APPS",
+    "BEDATA-SYSTEM",
+    "BEEXEC-SYSTEM",
+    "BOOT",
+    "POPSTARTER",
+    "SYS-CONF",
+    "APPS/CheatDevice_NTSC",
+    "APPS/CheatDevice_PAL"
+  ],
+  "files": [
+    {
+      "path": "APPS/APPS.icn",
+      "size": 34808,
+      "crc32": 252432402,
+      "sha256": "a5dfe8caa5edf70c55a8de75d0cfed488f9e80472869c4c229a2e5664e03e159"
+    },
+    {
+      "path": "APPS/CONTROLLERTESTER.ELF",
+      "size": 1615792,
+      "crc32": 3505526878,
+      "sha256": "679b37b8cd38aa5363862e947cd9057c4384c2fe28d2c8436fb9b124b652a827"
+    },
+    {
+      "path": "APPS/CheatDevice_NTSC/CheatDatabase.zip",
+      "size": 1324129,
+      "crc32": 3762894161,
+      "sha256": "7efa4cd665aacc7631a8f03ebba68a9f78d777071c4d9c8d0129158a8cebfa25"
+    },
+    {
+      "path": "APPS/CheatDevice_NTSC/CheatDevice-EXFAT.ELF",
+      "size": 449204,
+      "crc32": 3334834476,
+      "sha256": "258df8b205de415a095cdb90ea70234903b9bf486b484267ff8a091d5d29c914"
+    },
+    {
+      "path": "APPS/CheatDevice_NTSC/CheatDevicePS2.ini",
+      "size": 124,
+      "crc32": 2172713350,
+      "sha256": "87f89ec04fd99d31b83e854151f9ffb872d5f66ef4286aa9479d0bd72c16887b"
+    },
+    {
+      "path": "APPS/CheatDevice_NTSC/LICENSE",
+      "size": 35146,
+      "crc32": 2124728054,
+      "sha256": "c53a65c2fd561c87eaabf1072ef5dcab8653042bc15308465f52413585eb6271"
+    },
+    {
+      "path": "APPS/CheatDevice_PAL/CheatDatabase.zip",
+      "size": 627981,
+      "crc32": 493096184,
+      "sha256": "699ddfc9c2efe8e192cf26d74ff53d60efc2620dd5a30ba72e6c811047d67601"
+    },
+    {
+      "path": "APPS/CheatDevice_PAL/CheatDevice-EXFAT.ELF",
+      "size": 449204,
+      "crc32": 3334834476,
+      "sha256": "258df8b205de415a095cdb90ea70234903b9bf486b484267ff8a091d5d29c914"
+    },
+    {
+      "path": "APPS/CheatDevice_PAL/CheatDevicePS2.ini",
+      "size": 124,
+      "crc32": 2172713350,
+      "sha256": "87f89ec04fd99d31b83e854151f9ffb872d5f66ef4286aa9479d0bd72c16887b"
+    },
+    {
+      "path": "APPS/CheatDevice_PAL/LICENSE",
+      "size": 35146,
+      "crc32": 2124728054,
+      "sha256": "c53a65c2fd561c87eaabf1072ef5dcab8653042bc15308465f52413585eb6271"
+    },
+    {
+      "path": "APPS/LAUNCHELF.CNF",
+      "size": 105,
+      "crc32": 2623138728,
+      "sha256": "fee041ac7ec21dc6651151a7a1f7edb50ac0c90aa08772fdc108bf37c4e79f9e"
+    },
+    {
+      "path": "APPS/RIGR.ELF",
+      "size": 423044,
+      "crc32": 2762506221,
+      "sha256": "53d9da2f516b5cb71f13f08c4956a9aa908694d657c84dd8ad8da20f0474d711"
+    },
+    {
+      "path": "APPS/RIPTOPL.ELF",
+      "size": 1779796,
+      "crc32": 4202376487,
+      "sha256": "d42c557fc3f376d6ae93ffdb73a47d29e446e0dcc8b5c760766daf60d2781c3c"
+    },
+    {
+      "path": "APPS/conf_game.cfg",
+      "size": 132,
+      "crc32": 1004198637,
+      "sha256": "c7caa3e04d51a31ca9b1250388a038b7c8a42d96296826b54c4c721ea46b5975"
+    },
+    {
+      "path": "APPS/conf_last.cfg",
+      "size": 89,
+      "crc32": 246090883,
+      "sha256": "c67e4031d18abb5ef1331023b035bbaf7f39b00ac54e787897d7102eb704a0f2"
+    },
+    {
+      "path": "APPS/conf_network.cfg",
+      "size": 297,
+      "crc32": 3546186416,
+      "sha256": "bad65855abd7ba246bdb7fcbee61f55d8086bbfc73ffe0efa967be2c5e3c40f7"
+    },
+    {
+      "path": "APPS/icon.sys",
+      "size": 964,
+      "crc32": 2515659075,
+      "sha256": "2b6bb85c81a62f7cbb6021ccbda99dc56e97789724229116a20c95fab0ab074d"
+    },
+    {
+      "path": "APPS/opl.icn",
+      "size": 21744,
+      "crc32": 2968463025,
+      "sha256": "167f474094320e119a65ce4bf06af642cdfebbf9b6d26e8ff3baa8f9d6b61145"
+    },
+    {
+      "path": "APPS/settings_riptopl.cfg",
+      "size": 1571,
+      "crc32": 1531683963,
+      "sha256": "8ea60db51282c55e585f61ae75356f23bf801663408b20f3f1318eaf613b46f0"
+    },
+    {
+      "path": "BEDATA-SYSTEM/history",
+      "size": 462,
+      "crc32": 733548465,
+      "sha256": "49f9ce2406e79f5d46198aa6c383e51aa5bbf2653ba3ad60daf0fe609ddfc958"
+    },
+    {
+      "path": "BEDATA-SYSTEM/icon.sys",
+      "size": 1776,
+      "crc32": 3337103500,
+      "sha256": "cdbf73243e3ace892a91456d0fdc05dd1b6265759008190e41c684e0de2f407e"
+    },
+    {
+      "path": "BEEXEC-SYSTEM/FMCB.icn",
+      "size": 43850,
+      "crc32": 575748327,
+      "sha256": "deb459a46cf8dbb91de1174c4e8f10090635fc360d943af5b249b4b778b411a5"
+    },
+    {
+      "path": "BEEXEC-SYSTEM/icon.sys",
+      "size": 964,
+      "crc32": 3370934412,
+      "sha256": "2bb0543a75d1649fdaa3acbb2827f48047521a3070f42fdd6d98bcd15e279a87"
+    },
+    {
+      "path": "BEEXEC-SYSTEM/osdmain.elf",
+      "size": 78736,
+      "crc32": 850964847,
+      "sha256": "566f0b14b38c07799a298fdc9572302b49cd475906740f29d4382eff225deaf8"
+    },
+    {
+      "path": "BOOT/BOOT.ELF",
+      "size": 423044,
+      "crc32": 2762506221,
+      "sha256": "53d9da2f516b5cb71f13f08c4956a9aa908694d657c84dd8ad8da20f0474d711"
+    },
+    {
+      "path": "BOOT/BOOT.icn",
+      "size": 5704,
+      "crc32": 2961677661,
+      "sha256": "6d8c12cd5931c3e2785cefcd5af49bef0ccc9e6c48b413c9322e1517bbcf515a"
+    },
+    {
+      "path": "BOOT/icon.sys",
+      "size": 964,
+      "crc32": 4104879128,
+      "sha256": "8e74d7a86331e4068121fede1ee1fab9379514a4e361e2297d4efd633007e8dd"
+    },
+    {
+      "path": "POPSTARTER/POPSTARTER.ELF",
+      "size": 167700,
+      "crc32": 1508617145,
+      "sha256": "734c813e8e8ec2c6729ec5e15dd46ab696e90deeade8d0b2ca3ad03782781aa1"
+    },
+    {
+      "path": "POPSTARTER/title.cfg",
+      "size": 37,
+      "crc32": 3793089216,
+      "sha256": "39444b276520bd6c01b4c36d9afd329accf2b7dfb376b0a61c4ef8ee931d07af"
+    },
+    {
+      "path": "POPSTARTER/usbd.irx",
+      "size": 48500,
+      "crc32": 3896468358,
+      "sha256": "5ea4818ba1cf5207f6d7cadb4c13b5afa88c37c260750c21155b079a8c18f369"
+    },
+    {
+      "path": "POPSTARTER/usbhdfsd.irx",
+      "size": 34508,
+      "crc32": 1425970757,
+      "sha256": "70a369e47745e7f995fa771edbbfed086727b759fba915a7070c0fbcf061dd34"
+    },
+    {
+      "path": "SYS-CONF/FMCB_CFG.ELF",
+      "size": 136584,
+      "crc32": 1886013315,
+      "sha256": "7881ad9a3171cd4c675b0bc7b1311254a1c2f86c62ba64292de4f1c70f1cfff1"
+    },
+    {
+      "path": "SYS-CONF/FREEMCB.CNF",
+      "size": 2362,
+      "crc32": 3439095989,
+      "sha256": "efe4eeb7c171f324e1f40974113b8b486a7589fa68e00a5a96d44f8a1490f379"
+    },
+    {
+      "path": "SYS-CONF/USBD.IRX",
+      "size": 26933,
+      "crc32": 832093930,
+      "sha256": "775e90bb6cfafa1d13536d035eac11112db75b9249c9e65e05ffe31a6d1a383d"
+    },
+    {
+      "path": "SYS-CONF/USBHDFSD.IRX",
+      "size": 48845,
+      "crc32": 2432117485,
+      "sha256": "a59647c14428086a4c4d440ea5a538f2d0eeb7bed224a9ae38d0334024f3fd6e"
+    },
+    {
+      "path": "SYS-CONF/endvdpl.irx",
+      "size": 128,
+      "crc32": 1780642407,
+      "sha256": "c0d72b93e5d00923bd172a500e58d0049b9bfff3796391150c4f6a4f41dfb80a"
+    },
+    {
+      "path": "SYS-CONF/icon.sys",
+      "size": 964,
+      "crc32": 1404233066,
+      "sha256": "397fa2147e125758b6e8fabc40f631c11ac55627e91c40a7c5aef6cb18b6b281"
+    },
+    {
+      "path": "SYS-CONF/sysconf.icn",
+      "size": 40826,
+      "crc32": 2799509375,
+      "sha256": "6b36df7641756ddde228cbafb2e6542befc88a15f33cdf9ac4fe74a7664da06d"
+    }
+  ],
+  "total_bytes": 7862287,
+  "file_clusters": 7698,
+  "directory_clusters": 30,
+  "required_bytes": 7917568,
+  "binding_exception": "BEEXEC-SYSTEM/osdmain.elf: original loader with custom embedded startup bitmap. This file and SYS-CONF/endvdpl.irx have keys at 0x28..0x47 regenerated for the destination card, as authorised by the user. An additional original-loader filename is required on early PAL ROMs.",
+  "configuration_exception": "SYS-CONF/FREEMCB.CNF has the requested card menu changes; APPS/settings_riptopl.cfg changes only remember_last=0 and app_mode=2. USB drivers and all other payload files are unchanged except the documented RiptOPL build and losslessly recompressed cheat ZIPs."
+}

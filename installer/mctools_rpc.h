@@ -6,6 +6,9 @@ void DeinitMCTOOLS(void);
 int MCToolsCreateCrossLinkedFiles(int port, int slot, const char *path, struct FileAlias *NewAliases, int count);
 int MCToolsDeleteCrossLinkedFiles(int port, int slot, const char *path, struct FileAlias *NewAliases, int count);
 int MCToolsGetMCInfo(int port, int slot, struct MCTools_McSpecData *McSpecData);
+/* Nonblocking card-info requests. Poll: 0=busy, 1=complete, negative=no job. */
+int MCToolsStartMCInfo(int port, int slot);
+int MCToolsPollMCInfo(struct MCTools_McSpecData *spec, int *result);
 int MCToolsInitPageCache(int port, int slot);
 int MCToolsFlushPageCache(void);
 int MCToolsAsyncGetLastError(void);

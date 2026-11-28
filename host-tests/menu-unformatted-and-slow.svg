@@ -1,0 +1,49 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='448'>
+<rect x='0' y='0' width='640' height='448' fill='rgb(0,0,0)'/>
+<svg x='0' y='0' width='640' height='448' viewBox='0 280 640 168' preserveAspectRatio='none'><image width='640' height='448' href='background.png'/></svg>
+<svg x='0' y='12' width='640' height='92' viewBox='0 180 640 92' preserveAspectRatio='none'><image width='640' height='448' href='background.png'/></svg>
+<rect x='20' y='124' width='356' height='28' fill='rgb(48,48,48)'/>
+<text x='36' y='146.00' font-family='Kimberley' font-size='16.00' fill='rgb(255,255,255)'>Install Ultimate Free McBoot</text>
+<rect x='20' y='158' width='356' height='28' fill='rgb(48,48,48)'/>
+<text x='36' y='180.00' font-family='Kimberley' font-size='16.00' fill='rgb(255,255,255)'>Format Memory Card</text>
+<rect x='20' y='192' width='356' height='28' fill='rgb(80,80,80)'/>
+<rect x='20' y='192' width='5' height='28' fill='rgb(0,0,128)'/>
+<path d='M 20 192 L 376 192' stroke='rgb(128,128,128)'/>
+<path d='M 20 220 L 376 220' stroke='rgb(128,128,128)'/>
+<text x='36' y='214.00' font-family='Kimberley' font-size='16.00' fill='rgb(0,224,255)'>PS2 Memory Card Duplicator</text>
+<rect x='20' y='226' width='356' height='28' fill='rgb(48,48,48)'/>
+<text x='36' y='248.00' font-family='Kimberley' font-size='16.00' fill='rgb(255,255,255)'>Uninstall FMCB</text>
+<rect x='20' y='260' width='356' height='28' fill='rgb(48,48,48)'/>
+<text x='36' y='282.00' font-family='Kimberley' font-size='16.00' fill='rgb(255,255,255)'>Memory Card to USB Backup</text>
+<rect x='20' y='294' width='356' height='28' fill='rgb(48,48,48)'/>
+<text x='36' y='316.00' font-family='Kimberley' font-size='16.00' fill='rgb(255,255,255)'>Restore USB Backup to Card</text>
+<rect x='20' y='328' width='356' height='28' fill='rgb(48,48,48)'/>
+<text x='36' y='350.00' font-family='Kimberley' font-size='16.00' fill='rgb(255,255,255)'>Exit</text>
+<rect x='408' y='116' width='200' height='126' fill='rgb(56,69,83)'/>
+<rect x='400' y='124' width='216' height='110' fill='rgb(56,69,83)'/>
+<rect x='410' y='118' width='196' height='122' fill='rgb(20,22,26)'/>
+<rect x='402' y='126' width='212' height='106' fill='rgb(20,22,26)'/>
+<rect x='418' y='160' width='180' height='70' fill='rgb(0,0,0)'/>
+<rect x='454' y='242' width='108' height='7' fill='rgb(48,48,48)'/>
+<path d='M 418 157 L 598 157' stroke='rgb(56,69,83)'/>
+<text x='418' y='138.40' font-family='Kimberley' font-size='14.40' fill='rgb(255,255,255)'>PS2 MEMORY CARD</text>
+<text x='418' y='157.00' font-family='Kimberley' font-size='16.00' fill='rgb(128,234,255)'>128MB  -  SLOT 1</text>
+<text x='422' y='193.40' font-family='Kimberley' font-size='14.40' fill='rgb(255,255,255)'>Unformatted card</text>
+<rect x='408' y='256' width='200' height='126' fill='rgb(56,69,83)'/>
+<rect x='400' y='264' width='216' height='110' fill='rgb(56,69,83)'/>
+<rect x='410' y='258' width='196' height='122' fill='rgb(20,22,26)'/>
+<rect x='402' y='266' width='212' height='106' fill='rgb(20,22,26)'/>
+<rect x='418' y='300' width='180' height='70' fill='rgb(0,0,0)'/>
+<rect x='454' y='382' width='108' height='7' fill='rgb(48,48,48)'/>
+<path d='M 418 297 L 598 297' stroke='rgb(56,69,83)'/>
+<text x='418' y='278.40' font-family='Kimberley' font-size='14.40' fill='rgb(255,255,255)'>PS2 MEMORY CARD</text>
+<text x='418' y='297.00' font-family='Kimberley' font-size='16.00' fill='rgb(128,234,255)'>SLOT 2</text>
+<text x='422' y='332.40' font-family='Kimberley' font-size='14.40' fill='rgb(255,255,255)'>Card check is slow</text>
+<text x='422' y='352.80' font-family='Kimberley' font-size='12.80' fill='rgb(255,255,255)'>Menu remains available</text>
+<text x='20' y='412.40' font-family='Kimberley' font-size='14.40' fill='rgb(255,255,255)'>Create a new numbered FAT32/exFAT USB backup. Never format USB.</text>
+<text x='20' y='437' fill='white' font-family='sans-serif' font-size='16'>X</text>
+<text x='48' y='436.40' font-family='Kimberley' font-size='14.40' fill='rgb(255,255,255)'>Select</text>
+<text x='132' y='437' fill='white' font-family='sans-serif' font-size='16'>O</text>
+<text x='160' y='436.40' font-family='Kimberley' font-size='14.40' fill='rgb(255,255,255)'>Exit</text>
+<text x='548' y='435.60' font-family='Kimberley' font-size='13.60' fill='rgb(255,255,255)'>v0.4.5</text>
+</svg>

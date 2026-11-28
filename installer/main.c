@@ -58,7 +58,6 @@ static void DeinitServices(void)
 int main(int argc, char *argv[])
 {
     int SystemType, InitSemaID, BootDevice, result;
-    unsigned int FrameNum;
     ee_sema_t sema;
     sio_init(38400, 0, 0, 0, 0);
 
@@ -66,6 +65,7 @@ int main(int argc, char *argv[])
         sio_printf("\targv[%d] = %s\n", argc, argv[result]);
 
     // chdir("mass:/FMCBInstaller/");
+#ifndef DVD_BUILD
     InitInstallerMediaPath(argc, argv);
 
     if ((BootDevice = GetBootDeviceID()) == BOOT_DEVICE_UNKNOWN)
@@ -74,6 +74,7 @@ int main(int argc, char *argv[])
         sio_printf("BOOT DEVICE IS NOT USB. EXITING INSTALLER\n");
         Exit(-1);
     }
+#endif
 
     InitSemaID = IopInitStart(IOP_MOD_SET_MAIN);
 
@@ -97,12 +98,8 @@ int main(int argc, char *argv[])
         Exit(-1);
     }
 
-    FrameNum = 0;
-    /* Draw something nice here while waiting... */
-    do {
-        RedrawLoadingScreen(FrameNum);
-        FrameNum++;
-    } while (PollSema(InitSemaID) != InitSemaID);
+    /* No installer intro: only wait for required IOP initialization. */
+    WaitSema(InitSemaID);
     DeleteSema(InitSemaID);
 
     DEBUG_PRINTF("Modules loaded.\n");
@@ -111,6 +108,7 @@ int main(int argc, char *argv[])
 
     UpdateRegionalPaths();
 
+#ifndef CUSTOM_BACKUP
     SystemType = GetPs2Type();
     if (SystemType == PS2_SYSTEM_TYPE_PS2 || SystemType == PS2_SYSTEM_TYPE_DEX) {
         result = HDDCheckStatus();
@@ -119,13 +117,16 @@ int main(int argc, char *argv[])
         }
     }
 
+#endif
     MainMenu();
 
 ShutdownRPCsAndExit:
     StopWorkerThread();
 
+#ifndef CUSTOM_BACKUP
     if (!IsHDDBootingEnabled())
         fileXioDevctl("hdd0:", HDDCTL_DEV9_SHUTDOWN, NULL, 0, NULL, 0);
+#endif
 
     DeinitializeUI();
     DeinitServices();

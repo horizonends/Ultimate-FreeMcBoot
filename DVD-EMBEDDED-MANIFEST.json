@@ -1,0 +1,201 @@
+{
+  "blob_bytes": 7936276,
+  "blob_sha256": "3250c325073aee7405bb7739c86c70bdc1bb3e4374817fbef39e26851bf68f6e",
+  "resources": [
+    {
+      "path": "INSTALL/APPS/APPS.icn",
+      "offset": 0,
+      "size": 34808
+    },
+    {
+      "path": "INSTALL/APPS/CONTROLLERTESTER.ELF",
+      "offset": 34808,
+      "size": 1615792
+    },
+    {
+      "path": "INSTALL/APPS/CheatDevice_NTSC/CheatDatabase.zip",
+      "offset": 1650600,
+      "size": 1324129
+    },
+    {
+      "path": "INSTALL/APPS/CheatDevice_NTSC/CheatDevice-EXFAT.ELF",
+      "offset": 2974729,
+      "size": 449204
+    },
+    {
+      "path": "INSTALL/APPS/CheatDevice_NTSC/CheatDevicePS2.ini",
+      "offset": 3423933,
+      "size": 124
+    },
+    {
+      "path": "INSTALL/APPS/CheatDevice_NTSC/LICENSE",
+      "offset": 3424057,
+      "size": 35146
+    },
+    {
+      "path": "INSTALL/APPS/CheatDevice_PAL/CheatDatabase.zip",
+      "offset": 3459203,
+      "size": 627981
+    },
+    {
+      "path": "INSTALL/APPS/CheatDevice_PAL/CheatDevice-EXFAT.ELF",
+      "offset": 4087184,
+      "size": 449204
+    },
+    {
+      "path": "INSTALL/APPS/CheatDevice_PAL/CheatDevicePS2.ini",
+      "offset": 4536388,
+      "size": 124
+    },
+    {
+      "path": "INSTALL/APPS/CheatDevice_PAL/LICENSE",
+      "offset": 4536512,
+      "size": 35146
+    },
+    {
+      "path": "INSTALL/APPS/LAUNCHELF.CNF",
+      "offset": 4571658,
+      "size": 105
+    },
+    {
+      "path": "INSTALL/APPS/RIGR.ELF",
+      "offset": 4571763,
+      "size": 423044
+    },
+    {
+      "path": "INSTALL/APPS/RIPTOPL.ELF",
+      "offset": 4994807,
+      "size": 1779796
+    },
+    {
+      "path": "INSTALL/APPS/conf_game.cfg",
+      "offset": 6774603,
+      "size": 132
+    },
+    {
+      "path": "INSTALL/APPS/conf_last.cfg",
+      "offset": 6774735,
+      "size": 89
+    },
+    {
+      "path": "INSTALL/APPS/conf_network.cfg",
+      "offset": 6774824,
+      "size": 297
+    },
+    {
+      "path": "INSTALL/APPS/icon.sys",
+      "offset": 6775121,
+      "size": 964
+    },
+    {
+      "path": "INSTALL/APPS/opl.icn",
+      "offset": 6776085,
+      "size": 21744
+    },
+    {
+      "path": "INSTALL/APPS/settings_riptopl.cfg",
+      "offset": 6797829,
+      "size": 1571
+    },
+    {
+      "path": "INSTALL/BEDATA-SYSTEM/history",
+      "offset": 6799400,
+      "size": 462
+    },
+    {
+      "path": "INSTALL/BEDATA-SYSTEM/icon.sys",
+      "offset": 6799862,
+      "size": 1776
+    },
+    {
+      "path": "INSTALL/BEEXEC-SYSTEM/FMCB.icn",
+      "offset": 6801638,
+      "size": 43850
+    },
+    {
+      "path": "INSTALL/BEEXEC-SYSTEM/icon.sys",
+      "offset": 6845488,
+      "size": 964
+    },
+    {
+      "path": "INSTALL/BEEXEC-SYSTEM/osdmain.elf",
+      "offset": 6846452,
+      "size": 78736
+    },
+    {
+      "path": "INSTALL/BOOT/BOOT.ELF",
+      "offset": 6925188,
+      "size": 423044
+    },
+    {
+      "path": "INSTALL/BOOT/BOOT.icn",
+      "offset": 7348232,
+      "size": 5704
+    },
+    {
+      "path": "INSTALL/BOOT/icon.sys",
+      "offset": 7353936,
+      "size": 964
+    },
+    {
+      "path": "INSTALL/POPSTARTER/POPSTARTER.ELF",
+      "offset": 7354900,
+      "size": 167700
+    },
+    {
+      "path": "INSTALL/POPSTARTER/title.cfg",
+      "offset": 7522600,
+      "size": 37
+    },
+    {
+      "path": "INSTALL/POPSTARTER/usbd.irx",
+      "offset": 7522637,
+      "size": 48500
+    },
+    {
+      "path": "INSTALL/POPSTARTER/usbhdfsd.irx",
+      "offset": 7571137,
+      "size": 34508
+    },
+    {
+      "path": "INSTALL/SYS-CONF/FMCB_CFG.ELF",
+      "offset": 7605645,
+      "size": 136584
+    },
+    {
+      "path": "INSTALL/SYS-CONF/FREEMCB.CNF",
+      "offset": 7742229,
+      "size": 2362
+    },
+    {
+      "path": "INSTALL/SYS-CONF/USBD.IRX",
+      "offset": 7744591,
+      "size": 26933
+    },
+    {
+      "path": "INSTALL/SYS-CONF/USBHDFSD.IRX",
+      "offset": 7771524,
+      "size": 48845
+    },
+    {
+      "path": "INSTALL/SYS-CONF/endvdpl.irx",
+      "offset": 7820369,
+      "size": 128
+    },
+    {
+      "path": "INSTALL/SYS-CONF/icon.sys",
+      "offset": 7820497,
+      "size": 964
+    },
+    {
+      "path": "INSTALL/SYS-CONF/sysconf.icn",
+      "offset": 7821461,
+      "size": 40826
+    },
+    {
+      "path": "DVD_FONT",
+      "offset": 7862336,
+      "size": 73940
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "upstream_version": "FMCB 1.966",
+  "raw_bytes": 210848,
+  "texture_offset_raw": "0x22b40",
+  "texture_size_bytes": 34496,
+  "texture_format": "GS PSMCT16",
+  "artwork": "User-supplied unchanged 224x77 PNG",
+  "image_sha256": "a45ca5e75257136bb292d292ae82a4ec49c605204aeeabe2df7faa266df125c2",
+  "original_boot_stub_unchanged": true,
+  "signed_encrypted_header_unchanged": true,
+  "compression_roundtrip_verified": true,
+  "compressed_bytes": 72261,
+  "maximum_compressed_bytes": 76864,
+  "kelf_sha256": "566f0b14b38c07799a298fdc9572302b49cd475906740f29d4382eff225deaf8",
+  "hardware_boot_tested": false
+}

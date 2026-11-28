@@ -1,0 +1,18 @@
+Personal custom installer derived from:
+This self-contained ELF release does not include a DVD exploit or an ISO.
+https://github.com/horizonends/Ultimate-FreeMcBoot (v1.0.4)
+https://github.com/israpps/FreeMcBoot-Installer
+Original Free McBoot / Free HdBoot installer lineage: sp193 / Ysai.
+Free McBoot original authors: jimmikaelkael and Neme; original logo credit 2008.
+The latest user-supplied intro includes the original creator credit.
+
+PS2 toolchain: https://github.com/ps2dev/ps2dev
+PS2 SDK: https://github.com/ps2dev/ps2sdk
+PS2 Packer/Unpacker authors and maintainers retain their original licences.
+UCL compression library: Markus F. X. J. Oberhumer and contributors.
+UCL is used as a build-time tool, not included in the installer runtime.
+
+The supplied applications retain their original ownership/licences. Existing
+licence files in the backup and installer font folder are preserved.
+The current startup bitmap was supplied by the user and is not resized.
+Not affiliated with, endorsed by or warranted by Sony or upstream authors.

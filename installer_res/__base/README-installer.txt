@@ -1,5 +1,5 @@
-Ultimate FreeMcBoot installer (ashorizonends)
-=============================================
+Custom FreeMcBoot installer
+===========================
 
 This ELF installs FreeMcBoot (memory card) and FreeHdBoot (HDD).
 
@@ -8,8 +8,8 @@ Setup
 Keep this folder intact: INSTALL/, lang/, and the installer ELF(s) together on USB.
 Run from USB mass storage.
 
-Recommended: ashorizonends_Installer_EXFAT.elf
-Fallback:    ashorizonends_Installer.elf
+Recommended: CustomFMCB_Installer_EXFAT.elf
+Fallback:    CustomFMCB_Installer.elf
 
 Install tips
 ------------
@@ -26,4 +26,4 @@ Packages
 Features = players
 Toolkit  = modders (separate package)
 
-Site: https://ashorizonends.com
+Based on horizonends/Ultimate-FreeMcBoot and the upstream israpps/sp193 work.

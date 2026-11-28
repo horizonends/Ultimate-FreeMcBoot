@@ -21,6 +21,9 @@
 #include "font.h"
 #include "UI.h"
 #include "menu.h"
+#include "backup_install.h"
+#include "card_transfer.h"
+#include "card_info.h"
 
 extern struct UIDrawGlobal UIDrawGlobal;
 extern GS_IMAGE BackgroundTexture;
@@ -43,6 +46,11 @@ enum MAIN_MENU_ID {
     MAIN_MENU_ID_BTN_FORMAT_HDD,
     MAIN_MENU_ID_DESCRIPTION,
     MAIN_MENU_ID_VERSION,
+    MAIN_MENU_ID_BTN_DUPLICATE,
+    MAIN_MENU_ID_BTN_USB_BACKUP,
+    MAIN_MENU_ID_BTN_USB_RESTORE,
+    MAIN_MENU_ID_CARD1_INFO,
+    MAIN_MENU_ID_CARD2_INFO,
 };
 
 enum PRG_SCREEN_ID {
@@ -74,73 +82,29 @@ static struct UIMenuItem MainMenuItems[] = {
     {MITEM_SEPERATOR},
     {MITEM_BREAK},
 
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_INST, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_INSTALL},
+    {MITEM_BUTTON, MAIN_MENU_ID_BTN_INST, MITEM_FLAG_POS_MID | MITEM_FLAG_POS_ABS, 0, 30, 0, 55, SYS_UI_LBL_INSTALL},
     {MITEM_BREAK},
     {MITEM_BREAK},
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_FORMAT_MC, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_FORMAT_MC},
+    {MITEM_BUTTON, MAIN_MENU_ID_BTN_FORMAT_MC, MITEM_FLAG_POS_MID | MITEM_FLAG_POS_ABS, 0, 30, 0, 85, SYS_UI_LBL_FORMAT_MC},
     {MITEM_BREAK},
     {MITEM_BREAK},
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_MI, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_MI},
+    {MITEM_BUTTON, MAIN_MENU_ID_BTN_DUPLICATE, MITEM_FLAG_POS_MID | MITEM_FLAG_POS_ABS, 0, 30, 0, 115, SYS_UI_LBL_DUPLICATE_CARD},
     {MITEM_BREAK},
     {MITEM_BREAK},
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_UINST, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_UINSTALL},
+    {MITEM_BUTTON, MAIN_MENU_ID_BTN_UINST, MITEM_FLAG_POS_MID | MITEM_FLAG_POS_ABS, 0, 30, 0, 145, SYS_UI_LBL_UINSTALL},
     {MITEM_BREAK},
     {MITEM_BREAK},
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_DOWNGRADE_MI, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_UMI},
+    {MITEM_BUTTON, MAIN_MENU_ID_BTN_USB_BACKUP, MITEM_FLAG_POS_MID | MITEM_FLAG_POS_ABS, 0, 30, 0, 175, SYS_UI_LBL_USB_BACKUP},
     {MITEM_BREAK},
     {MITEM_BREAK},
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_EXIT, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_EXIT},
+    {MITEM_BUTTON, MAIN_MENU_ID_BTN_USB_RESTORE, MITEM_FLAG_POS_MID | MITEM_FLAG_POS_ABS, 0, 30, 0, 205, SYS_UI_LBL_USB_RESTORE},
     {MITEM_BREAK},
     {MITEM_BREAK},
-
-    {MITEM_STRING, MAIN_MENU_ID_DESCRIPTION, MITEM_FLAG_POS_ABS | MITEM_FLAG_READONLY, 0, 0, 32, 370},
-    {MITEM_BREAK},
-    {MITEM_STRING, MAIN_MENU_ID_VERSION, MITEM_FLAG_POS_ABS | MITEM_FLAG_READONLY, 0, 0, 520, 420},
-    {MITEM_BREAK},
-
-    {MITEM_TERMINATOR}};
-
-static struct UIMenuItem ExtraMenuItems[] = {
-    {MITEM_LABEL, 0, 0, 0, 0, 0, 0, SYS_UI_LBL_MENU_EXTRAS},
-    {MITEM_SEPERATOR},
-    {MITEM_BREAK},
-
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_INST_CROSS_PSX, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_INSTALL_CROSS_PSX},
-    {MITEM_BREAK},
-    {MITEM_BREAK},
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_INST_FHDB, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_INSTALL_FHDB},
-    {MITEM_BREAK},
-    {MITEM_BREAK},
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_UINST_FHDB, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_UINSTALL_FHDB},
-    {MITEM_BREAK},
-    {MITEM_BREAK},
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_FORMAT_HDD, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_FORMAT_HDD},
+    {MITEM_BUTTON, MAIN_MENU_ID_BTN_EXIT, MITEM_FLAG_POS_MID | MITEM_FLAG_POS_ABS, 0, 30, 0, 235, SYS_UI_LBL_EXIT},
     {MITEM_BREAK},
     {MITEM_BREAK},
 
-    {MITEM_STRING, MAIN_MENU_ID_DESCRIPTION, MITEM_FLAG_POS_ABS | MITEM_FLAG_READONLY, 0, 0, 32, 370},
-    {MITEM_BREAK},
-    {MITEM_STRING, MAIN_MENU_ID_VERSION, MITEM_FLAG_POS_ABS | MITEM_FLAG_READONLY, 0, 0, 520, 420},
-    {MITEM_BREAK},
-
-    {MITEM_TERMINATOR}};
-
-static struct UIMenuItem MCMenuItems[] = {
-    {MITEM_LABEL, 0, 0, 0, 0, 0, 0, SYS_UI_LBL_MENU_MC},
-    {MITEM_SEPERATOR},
-    {MITEM_BREAK},
-
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_FORMAT_MC, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_FORMAT_MC},
-    {MITEM_BREAK},
-    {MITEM_BREAK},
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_DUMP_MC, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_DUMP_MC},
-    {MITEM_BREAK},
-    {MITEM_BREAK},
-    {MITEM_BUTTON, MAIN_MENU_ID_BTN_REST_MC, MITEM_FLAG_POS_MID, 0, 24, 0, 0, SYS_UI_LBL_REST_MC},
-    {MITEM_BREAK},
-    {MITEM_BREAK},
-
-    {MITEM_STRING, MAIN_MENU_ID_DESCRIPTION, MITEM_FLAG_POS_ABS | MITEM_FLAG_READONLY, 0, 0, 32, 370},
+    {MITEM_STRING, MAIN_MENU_ID_DESCRIPTION, MITEM_FLAG_POS_ABS | MITEM_FLAG_READONLY, 0, 0, 32, 380},
     {MITEM_BREAK},
     {MITEM_STRING, MAIN_MENU_ID_VERSION, MITEM_FLAG_POS_ABS | MITEM_FLAG_READONLY, 0, 0, 520, 420},
     {MITEM_BREAK},
@@ -211,13 +175,8 @@ static struct UIMenuItem InsuffSpaceScreenItems[] = {
 
     {MITEM_TERMINATOR}};
 
-// Forward declarations
-static struct UIMenu InstallMainMenu;
-static struct UIMenu ExtraMenu;
-
-static struct UIMenu MCMenu = {NULL, &ExtraMenu, MCMenuItems, {{BUTTON_TYPE_SYS_SELECT, SYS_UI_LBL_OK}, {BUTTON_TYPE_SYS_CANCEL, SYS_UI_LBL_EXIT}}};
-static struct UIMenu ExtraMenu = {&MCMenu, &InstallMainMenu, ExtraMenuItems, {{BUTTON_TYPE_SYS_SELECT, SYS_UI_LBL_OK}, {BUTTON_TYPE_SYS_CANCEL, SYS_UI_LBL_EXIT}}};
-static struct UIMenu InstallMainMenu = {&ExtraMenu, NULL, MainMenuItems, {{BUTTON_TYPE_SYS_SELECT, SYS_UI_LBL_OK}, {BUTTON_TYPE_SYS_CANCEL, SYS_UI_LBL_EXIT}}};
+static struct UIMenu InstallMainMenu = {NULL, NULL, MainMenuItems, {{BUTTON_TYPE_SYS_SELECT, SYS_UI_LBL_OK}, {BUTTON_TYPE_SYS_CANCEL, SYS_UI_LBL_EXIT}}};
+int IsUltimateMainMenu(const struct UIMenu *menu) { return menu==&InstallMainMenu; }
 
 static struct UIMenu ProgressScreen = {NULL, NULL, ProgressScreenItems, {{BUTTON_TYPE_SYS_CANCEL, SYS_UI_LBL_CANCEL}, {-1, -1}}};
 static struct UIMenu InsuffSpaceScreen = {NULL, NULL, InsuffSpaceScreenItems, {{BUTTON_TYPE_SYS_SELECT, SYS_UI_LBL_OK}, {-1, -1}}};
@@ -367,9 +326,16 @@ static int FormatMemoryCardSlot(struct McData *McData, int McPort)
 
 static int MainMenuUpdateCallback(struct UIMenu *menu, unsigned short int frame, int selection, u32 padstatus)
 {
+    CardInfoTick(frame, menu==&InstallMainMenu);
     if ((padstatus != 0) || (frame == 0)) {
         if (selection >= 0) {
             switch (menu->items[selection].id) {
+                case MAIN_MENU_ID_BTN_DUPLICATE:
+                    UISetString(menu,MAIN_MENU_ID_DESCRIPTION,"Duplicate FMCB or game-save cards. Source untouched.");break;
+                case MAIN_MENU_ID_BTN_USB_BACKUP:
+                    UISetString(menu,MAIN_MENU_ID_DESCRIPTION,"Create a new numbered FAT32/exFAT USB backup. Never format USB.");break;
+                case MAIN_MENU_ID_BTN_USB_RESTORE:
+                    UISetString(menu,MAIN_MENU_ID_DESCRIPTION,"Restore FMCB backup; format selected card and rebind loaders.");break;
                 case MAIN_MENU_ID_BTN_INST:
                     UISetString(menu, MAIN_MENU_ID_DESCRIPTION, GetUIString(SYS_UI_MSG_DSC_INST_FMCB));
                     break;
@@ -428,6 +394,7 @@ void MainMenu(void)
     struct UIMenu *CurrentMenu;
 
     done = 0;
+    CardInfoReset();
     memset(McData, 0, sizeof(McData));
 
     static char versionLabel[48];
@@ -438,21 +405,24 @@ void MainMenu(void)
         if (IsRareModel())
             DisplayWarningMessage(SYS_UI_MSG_RARE_ROMVER);
     }
+#ifdef CUSTOM_BACKUP
+    snprintf(versionLabel, sizeof(versionLabel), "%s", FMCB_INSTALLER_VERSION);
+#else
     snprintf(versionLabel, sizeof(versionLabel), "%s %s",
              IsToolkitInstallPackage() ? "UFMCB Toolkit" : "UFMCB Features",
              FMCB_INSTALLER_VERSION);
+#endif
     UISetString(&InstallMainMenu, MAIN_MENU_ID_VERSION, versionLabel);
-    UISetString(&ExtraMenu, MAIN_MENU_ID_VERSION, versionLabel);
-    UISetString(&MCMenu, MAIN_MENU_ID_VERSION, versionLabel);
 #ifdef ALLOW_MI
     UISetEnabled(&InstallMainMenu, MAIN_MENU_ID_BTN_MI, GetPs2Type() == PS2_SYSTEM_TYPE_PS2);
 #else
     UISetEnabled(&InstallMainMenu, MAIN_MENU_ID_BTN_MI, 0);
 #endif
-    UISetEnabled(&ExtraMenu, MAIN_MENU_ID_BTN_INST_CROSS_PSX, GetPs2Type() == PS2_SYSTEM_TYPE_PS2);
-    UISetEnabled(&ExtraMenu, MAIN_MENU_ID_BTN_INST_FHDB, IsHDDUnitConnected);
-    UISetEnabled(&ExtraMenu, MAIN_MENU_ID_BTN_UINST_FHDB, IsHDDUnitConnected);
-    UISetEnabled(&ExtraMenu, MAIN_MENU_ID_BTN_FORMAT_HDD, IsHDDUnitConnected);
+#ifdef CUSTOM_BACKUP
+    /* Only the custom main page exists; retain writer guards as defence in depth. */
+    UISetEnabled(&InstallMainMenu, MAIN_MENU_ID_BTN_MI, 0);
+    UISetEnabled(&InstallMainMenu, MAIN_MENU_ID_BTN_DOWNGRADE_MI, 0);
+#endif
     CurrentMenu = &InstallMainMenu;
     option = 0;
 
@@ -461,8 +431,28 @@ void MainMenu(void)
     /* Main loop */
     while (!done) {
         option = UIExecMenu(CurrentMenu, option, &CurrentMenu, &MainMenuUpdateCallback);
+        /* Never share libmc/MCTools buffers with an outstanding info request.
+           This check polls once; a slow card cannot freeze menu navigation. */
+        if (!CardInfoPause()) {
+            ShowMessageBox(SYS_UI_LBL_OK, -1, -1, -1,
+                "Card information is still busy. No files were changed.\n"
+                "Wait briefly and retry. If it persists, restart the installer.",
+                SYS_UI_LBL_WARNING);
+            continue;
+        }
+        if(option==MAIN_MENU_ID_BTN_DUPLICATE){RunCardDuplicator();CardInfoReset();continue;}
+        if(option==MAIN_MENU_ID_BTN_USB_BACKUP){RunCardUSBBackup();CardInfoReset();continue;}
+        if(option==MAIN_MENU_ID_BTN_USB_RESTORE){RunUSBCardRestore();CardInfoReset();continue;}
 
-        McPort = GetNumMemcardsInserted(McData);
+        /* Exit does not need a synchronous memory-card scan. */
+        McPort = option==MAIN_MENU_ID_BTN_EXIT ? 0 : GetNumMemcardsInserted(McData);
+
+#ifdef CUSTOM_BACKUP
+        /* Defence in depth: no disabled choice may fall into an upstream writer. */
+        if (option != MAIN_MENU_ID_BTN_INST && option != MAIN_MENU_ID_BTN_UINST &&
+            option != MAIN_MENU_ID_BTN_FORMAT_MC && option != MAIN_MENU_ID_BTN_EXIT)
+            continue;
+#endif
 
         switch (option) {
             case MAIN_MENU_ID_BTN_INST:
@@ -518,16 +508,32 @@ void MainMenu(void)
                 if (DisplayPromptMessage(McPort == 0 ? SYS_UI_MSG_INST_CFM_SLOT1 : SYS_UI_MSG_INST_CFM_SLOT2, SYS_UI_LBL_NO, SYS_UI_LBL_YES) <= 1)
                     break;
 
+#ifdef CUSTOM_BACKUP
+                /* Check every source and authenticate BEFORE offering formatting. */
+                if (PrepareBackupInstallation(McPort, 0) < 0)
+                    break;
+#endif
+
                 /* Ask whether to format before installing (avoids digging through R1 menus). */
                 result = DisplayPromptMessage(SYS_UI_MSG_FORMAT_BEFORE_INST, SYS_UI_LBL_NO, SYS_UI_LBL_YES);
-                if (result == 0)
+                if (result == 0) {
+                    ReleaseBackupInstallation();
                     break;
+                }
                 if (result == 2) {
-                    if (FormatMemoryCardSlot(McData, McPort) < 0)
+                    if (FormatMemoryCardSlot(McData, McPort) < 0) {
+                        ReleaseBackupInstallation();
                         break;
+                    }
+#ifdef CUSTOM_BACKUP
+                    /* Reauthenticate after formatting, including any swapped card. */
+                    if (PrepareBackupInstallation(McPort, 0) < 0)
+                        break;
+#endif
                 }
 
                 flags = 0;
+#ifndef CUSTOM_BACKUP
                 if (event == EVENT_INSTALL && GetPs2Type() == PS2_SYSTEM_TYPE_PS2) {
                     result = ShowMessageBox(SYS_UI_LBL_INST_TYPE_NORMAL, SYS_UI_LBL_INST_TYPE_CRS_MDL, SYS_UI_LBL_INST_TYPE_CRS_REG, -1, GetUIString(SYS_UI_MSG_INST_PROMPT_INST_TYPE), SYS_UI_LBL_CONFIRM);
                     if (result == 0)
@@ -564,6 +570,7 @@ void MainMenu(void)
 
                 if (event == EVENT_INSTALL_CROSS_PSX)
                     flags |= (INSTALL_MODE_FLAG_CROSS_PSX | INSTALL_MODE_FLAG_SKIP_CLEANUP);
+#endif
 
                 if ((result = PerformInstallation(McPort, 0, flags)) >= 0) {
                     if (event == EVENT_MULTI_INSTALL)
@@ -571,6 +578,9 @@ void MainMenu(void)
                 }
 
                 if (result < 0) {
+#ifdef CUSTOM_BACKUP
+                    ReportBackupInstallationError(result);
+#else
                     unsigned int err = (unsigned int)(-result);
 
                     if (err == (unsigned int)ENOSPC) {
@@ -604,8 +614,13 @@ void MainMenu(void)
                     }
 
                     DisplayErrorMessage(SYS_UI_MSG_INSTALL_FAILED);
+#endif
                 } else
+#ifdef CUSTOM_BACKUP
+                    ShowBackupInstallationSummary(McPort);
+#else
                     DisplayInfoMessage(SYS_UI_MSG_INSTALL_COMPLETE);
+#endif
 
                 break;
             case EVENT_CLEANUP:
@@ -613,6 +628,10 @@ void MainMenu(void)
                 McPort = SelectMemoryCardSlot(McData, McPort);
                 if (McPort < 0)
                     break;
+#ifdef CUSTOM_BACKUP
+                if (BackupTargetSupported(McPort, 0) < 0)
+                    break;
+#endif
 
                 if (DisplayPromptMessage(McPort == 0 ? SYS_UI_MSG_CLNUP_CFM_SLOT1 : SYS_UI_MSG_CLNUP_CFM_SLOT2, SYS_UI_LBL_NO, SYS_UI_LBL_YES) <= 1)
                     break;
@@ -652,6 +671,10 @@ void MainMenu(void)
                 McPort = SelectMemoryCardSlot(McData, McPort);
                 if (McPort < 0)
                     break;
+#ifdef CUSTOM_BACKUP
+                if (BackupTargetSupported(McPort, 0) < 0)
+                    break;
+#endif
 
                 if (DisplayPromptMessage(McPort == 0 ? SYS_UI_MSG_FORMAT_CFM_SLOT1 : SYS_UI_MSG_FORMAT_CFM_SLOT2, SYS_UI_LBL_NO, SYS_UI_LBL_YES) <= 1)
                     break;
@@ -810,6 +833,7 @@ void MainMenu(void)
                 break;
         }
 
+        CardInfoReset();
         if (!done)
             UITransition(CurrentMenu, UIMT_LEFT_IN, option);
     }
@@ -818,6 +842,7 @@ void MainMenu(void)
 }
 
 static unsigned char ETADisplayed = 1;
+static int CopyProgressDisplayed;
 
 void InitProgressScreen(int label)
 {
@@ -825,6 +850,8 @@ void InitProgressScreen(int label)
 
     UISetLabel(&ProgressScreen, PRG_SCREEN_ID_TITLE, label);
     ETADisplayed = 1;
+    CopyProgressDisplayed = 0;
+    UISetValue(&ProgressScreen, PRG_SCREEN_ID_PROGRESS, 0);
 
     switch (label) {
         case SYS_UI_LBL_DUMPING_MC:
@@ -856,10 +883,19 @@ void InitProgressScreen(int label)
 
 void DrawFileCopyProgressScreen(float PercentageComplete)
 {
-    UISetValue(&ProgressScreen, PRG_SCREEN_ID_PROGRESS, (int)(PercentageComplete * 100));
-    UIDrawMenu(&ProgressScreen, 0, 0, 0, -1);
-
-    SyncFlipFB(&UIDrawGlobal);
+    int target = (int)(PercentageComplete * 100);
+    int frame;
+    if (target < 0) target = 0;
+    if (target > 100) target = 100;
+    while (CopyProgressDisplayed < target) {
+        ++CopyProgressDisplayed;
+        UISetValue(&ProgressScreen, PRG_SCREEN_ID_PROGRESS, CopyProgressDisplayed);
+        /* Five PAL frames (~100 ms) make every individual number visible. */
+        for (frame = 0; frame < 5; ++frame) {
+            UIDrawMenu(&ProgressScreen, 0, 0, 0, -1);
+            SyncFlipFB(&UIDrawGlobal);
+        }
+    }
 }
 
 void DrawMemoryCardDumpingProgressScreen(float PercentageComplete, unsigned int rate, unsigned int SecondsRemaining)
@@ -867,7 +903,7 @@ void DrawMemoryCardDumpingProgressScreen(float PercentageComplete, unsigned int 
     unsigned int HoursRemaining;
     unsigned char MinutesRemaining;
 
-    UISetValue(&ProgressScreen, PRG_SCREEN_ID_PROGRESS, (int)(PercentageComplete * 100));
+    DrawFileCopyProgressScreen(PercentageComplete);
     UISetValue(&ProgressScreen, PRG_SCREEN_ID_RATE, rate);
     if (SecondsRemaining < UINT_MAX) {
         if (!ETADisplayed) {
@@ -904,7 +940,7 @@ void DrawMemoryCardRestoreProgressScreen(float PercentageComplete, unsigned int 
     unsigned int HoursRemaining;
     unsigned char MinutesRemaining;
 
-    UISetValue(&ProgressScreen, PRG_SCREEN_ID_PROGRESS, (int)(PercentageComplete * 100));
+    DrawFileCopyProgressScreen(PercentageComplete);
     UISetValue(&ProgressScreen, PRG_SCREEN_ID_RATE, rate);
     if (SecondsRemaining < UINT_MAX) {
         if (!ETADisplayed) {
@@ -990,43 +1026,3 @@ void DisplayOutOfSpaceMessageHDD(unsigned int AvailableSpace, unsigned int Requi
     UIExecMenu(&InsuffSpaceScreen, 0, NULL, NULL);
 }
 
-void RedrawLoadingScreen(unsigned int frame)
-{
-    short int xRel, x, y;
-    int NumDots;
-    GS_RGBAQ rgbaq;
-
-    SyncFlipFB(&UIDrawGlobal);
-
-    NumDots = frame % 240 / 60;
-
-    DrawBackground(&UIDrawGlobal, &BackgroundTexture);
-    FontPrintf(&UIDrawGlobal, 10, 10, 0, 2.5f, GS_WHITE_FONT, "FMCBInstaller v" FMCB_INSTALLER_VERSION);
-
-    x = 420;
-    y = 380;
-    FontPrintfWithFeedback(&UIDrawGlobal, x, y, 0, 1.8f, GS_WHITE_FONT, "Loading ", &xRel, NULL);
-    x += xRel;
-    switch (NumDots) {
-        case 1:
-            FontPrintf(&UIDrawGlobal, x, y, 0, 1.8f, GS_WHITE_FONT, ".");
-            break;
-        case 2:
-            FontPrintf(&UIDrawGlobal, x, y, 0, 1.8f, GS_WHITE_FONT, ". .");
-            break;
-        case 3:
-            FontPrintf(&UIDrawGlobal, x, y, 0, 1.8f, GS_WHITE_FONT, ". . .");
-            break;
-    }
-
-    if (frame < 60) { // Fade in
-        rgbaq.r = 0;
-        rgbaq.g = 0;
-        rgbaq.b = 0;
-        rgbaq.q = 0;
-        rgbaq.a = 0x80 - (frame * 2);
-        DrawSprite(&UIDrawGlobal, 0, 0,
-                   UIDrawGlobal.width, UIDrawGlobal.height,
-                   0, rgbaq);
-    }
-}

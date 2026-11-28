@@ -1,19 +1,24 @@
 EE_BIN = $(EE_BIN_DIR)UNC_FMCBInstaller$(HAS_EXFAT).elf
 EE_BIN_PACKED = $(EE_BIN_DIR)FMCBInstaller$(HAS_EXFAT).elf
 EXFAT ?= 0 #wether or not to use newer USB drivers so installer supports exfat devices
+INSTALLER_OUTPUT_NAME ?= CustomFMCB_Installer
 #IOP modules
 EE_IOP_OBJS = IOPRP_img.o IOMANX_irx.o FILEXIO_irx.o SIO2MAN_irx.o PADMAN_irx.o MCMAN_irx.o MCSERV_irx.o SECRSIF_irx.o MCTOOLS_irx.o USBD_irx.o POWEROFF_irx.o DEV9_irx.o ATAD_irx.o HDD_irx.o PFS_irx.o
 IRX_DIR = irx/compiled
 
 EE_RES_OBJS = background.o buttons.o
-EE_OBJS = main.o iop.o UI.o menu.o libsecr.o pad.o system.o graphics.o ReqSpaceCalc.o font.o $(EE_RES_OBJS) $(EE_IOP_OBJS) mctools_rpc.o
+EE_OBJS = main.o iop.o UI.o menu.o main_menu_draw.o libsecr.o pad.o system.o backup_install.o card_transfer.o card_info.o graphics.o ReqSpaceCalc.o font.o $(EE_RES_OBJS) $(EE_IOP_OBJS) mctools_rpc.o
 
 EE_INCS := -I$(PS2SDK)/ports/include -I$(PS2SDK)/ee/include -I$(PS2SDK)/common/include -I./irx/source/secrsif/src -I./irx/source/mctools/src/
 EE_LDFLAGS := -L$(PS2SDK)/ports/lib -L$(PS2SDK)/ee/lib -L$(PS2DEV)/ee/ee/lib -Tlinkfile -s
 EE_LIBS = -lgs -lpng -lz -lm -lfreetype -lpoweroff -lcdvd -lmc -lpadx -lhdd -lfileXio -lpatches -liopreboot -lc -lkernel
 EE_GPVAL = -G8192
-EE_CFLAGS += -Os -mgpopt $(EE_GPVAL)
+EE_CFLAGS += -Os -mgpopt $(EE_GPVAL) -DCUSTOM_BACKUP -DsceMcFileInfoCreate=0x01 -DsceMcFileInfoModify=0x02 -DsceMcFileInfoAttr=0x04
 
+ifeq ($(DVD), 1)
+    EE_CFLAGS += -DDVD_BUILD
+    EE_OBJS += dvd_payload.o dvd_blob.o
+endif
 ifeq ($(EXFAT), 1)
     HAS_EXFAT = _EXFAT
     EE_CFLAGS += -DEXFAT
@@ -33,6 +38,8 @@ endif
 %.o : %.c
 	$(EE_CC) $(EE_CFLAGS) $(EE_INCS) -c $< -o $@
 
+backup_install.o: backup_manifest.h backup_install.h
+
 %.o : %.S
 	$(EE_CC) $(EE_CFLAGS) $(EE_INCS) -c $< -o $@
 
@@ -47,7 +54,7 @@ all: $(EE_BIN)
 $(EE_BIN_PACKED): $(EE_BIN)
 	@echo " -- Compressing"
 	ps2-packer -v $< $@
-	cp -f $@ $(EE_BIN_DIR)ashorizonends_Installer$(HAS_EXFAT).elf
+	cp -f $@ $(EE_BIN_DIR)$(INSTALLER_OUTPUT_NAME)$(HAS_EXFAT).elf
 
 clean:
 	rm -f $(EE_BIN) $(EE_BIN_REL) $(EE_OBJS) *_irx.c background.c buttons.c IOPRP_img.c
