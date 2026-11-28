@@ -1,5 +1,30 @@
 # Changelog
 
+## v1.0.6 — Controller Tester + comparison notes
+
+Addon release on top of **v1.0.5**. The Ultimate installer / RiptOPL ELFs are unchanged.
+
+### Changes
+
+- Added **ashorizonends Controller Tester 1.0.0** under `controllertester/`
+  - Dual-port pad test ELF for PS1 / DualShock / DualShock 2 style controllers
+  - Live DualShock outline UI, 0–255 analog readouts, rumble controls
+  - Exit with **SELECT + START** back to the Free McBoot browser
+  - Sources + screenshot in-repo; built ELF in `release/controllertester-1.0.0.elf`
+- Added **`COMPARE-israpps-FreeMcBoot-Installer.md`**
+  - Side-by-side outline of Ultimate v1.0.5 vs [israpps/FreeMcBoot-Installer](https://github.com/israpps/FreeMcBoot-Installer)
+  - Packaging, card payload, installer features, and when to use each
+
+### Verification
+
+| File | SHA-256 |
+|---|---|
+| `release/controllertester-1.0.0.elf` | `1ee5c186187c6b824ce3ff6d8abfdec0885fbe9eba5c9ff7f8ad8d610cb99458` |
+| `release/ULTIMATE.ELF` (unchanged from v1.0.5) | `5ac7d51fe13c415758da42c9b1bb03d4bced41ad2144ee72f775476148aa2838` |
+| `release/RIPTOPL.ELF` (unchanged from v1.0.5) | `d42c557fc3f376d6ae93ffdb73a47d29e446e0dcc8b5c760766daf60d2781c3c` |
+
+---
+
 ## v1.0.5 — Ultimate Free McBoot Installer / Duplicator
 
 GitHub release continuing from Features **v1.0.4**.  
